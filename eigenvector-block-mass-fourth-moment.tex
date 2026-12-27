@@ -1,0 +1,1653 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,longtable,array}
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,decorations.pathreplacing}
+\setlength{\emergencystretch}{3em}
+\raggedbottom
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\e}{\mathrm e}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\title{Fourth-moment replacement for the block mass of a right eigenvector at the origin}
+\author{Yitzchak Shmalo\thanks{Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer Science and Engineering, The Hebrew University of Jerusalem, Jerusalem, Israel. Work done while in research partnership with Axia (BRAG Research Partnership).}}
+\date{27 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For two independent iid matrices coupled by a fixed scalar multiple of
+the identity, the expected eigenvalue intensity at zero, marked by the
+first-block mass of a unit right eigenvector, converges in total variation
+in the mark variable to the coupled Ginibre limit. The entry law has a
+smooth compactly supported density and matches complex Gaussian moments
+through degree four. Under common bounds on the support radius and the
+density, the error relative to the finite Gaussian ensemble is $O(n^{-2})$.
+The first correction to the limiting mark law is universal and nonzero
+at order $1/n$. The squared eigenpair Jacobian requires only quadratic
+moments of a row on an affine slice. A comparison of these moments on the
+orthogonal complement of a bounded number of coordinates controls directions
+with large coordinates. Without a uniform density bound there are smooth
+moment-matched laws, changing with $n$, for which the mark law at the single
+point $z=0$ concentrates at $1/2$. The event that causes this is
+super-exponentially rare and contributes negligibly to averages over windows
+of fixed size.
+\end{abstract}
+
+\section{Introduction}\label{sec:intro}
+Two non-Hermitian random matrices are coupled by a deterministic
+off-diagonal block. How is the mass of a right eigenvector of the coupled
+matrix divided between the two subsystems? Disertori and Fyodorov
+\cite{DF} studied this for two independent complex Ginibre matrices coupled
+through a multiple of the identity, and posed the question treated here: does
+the answer persist for other entry distributions? Their
+Remark~1.6 \cite[Remark 1.6, pp.~6--7]{DF} reads as follows.
+
+\begin{quote}
+\leavevmode\phantomsection\label{d:hatC}\textbf{Remark 1.6.} The restriction of the above expressions to the spectral point at the origin $z = 0$ is purely technical and is chosen for the sake of simplicity and transparency of the derivation. Essentially the same formulas are expected to be valid for any point $z$ in the bulk of the unperturbed Ginibre spectrum, i.e.\ as long as $\lim_{N\to\infty}|z|/\sqrt N<1$. It would be also natural to conjecture the result remains valid when the complex gaussian Ginibre ensemble $GinUE$ is replaced by a more general non-Hermitian ensemble with independent, identically distributed entries and fourth moment matching conditions like in [35, 36], and/or the nature of the coupling is changed. Namely, denoting $\hat C$ one off-diagonal $N\times N$ block of the matrix in $X$, one may expect that the result will remain true replacing the coupling $|c|$ with $N^{-1/2}\|\hat C\|_{HS}$, where $\|\hat C\|_{HS}=\sqrt{\sum_{ij}|c_{ij}|^2}$ is the Hilbert-Schmidt norm of the coupling block. The background for such a conjecture should be clear from the discussion below.
+\end{quote}
+
+\noindent
+Here $N$ is the block size, written $n$ below, $X$ is their coupled matrix,
+and [35, 36] are two papers of Tao and Vu, the second of which is \cite{TV}.
+
+\paragraph{What was known.}
+For Gaussian blocks with off-diagonal couplings $c\,I$ and $\bar c\,I$, fixed
+$c\ne0$, Disertori and Fyodorov computed the limiting law of the two block
+masses at $z=0$ in terms of the modified Bessel functions $I_0,I_1$, and
+showed that the mean eigenvalue density there tends to $2/\pi$
+\cite[Theorem 1.1]{DF}. A similarity transformation extends this to
+unequal scalar couplings \cite[Corollary 1.3]{DF}. Their derivation rests on
+a Kac--Rice representation of the joint intensity of an eigenvalue and its
+eigenvector due to Fyodorov \cite[Theorem 1.1]{F}. For the eigenvalues of a
+single matrix with independent entries, Tao and Vu proved that local
+statistics are universal when the real and imaginary parts are independent,
+the entries decay exponentially, and the moments match the complex Gaussian
+through degree four \cite[Theorem 2 and Corollary 7]{TV}. That convergence is
+in the vague topology, that is, tested against functions of the position, and
+they remark that this is natural because the entry law may be discrete. The
+coupled matrix has a deterministic block structure, and the block mass is a
+property of the eigenvector, so these eigenvalue theorems do not give the
+statement considered here. We know of no earlier proof of the limiting
+block-mass law for a non-Gaussian entry distribution.
+Another eigenvector statistic of non-Hermitian matrices, the diagonal overlap,
+was studied by Chalker and Mehlig \cite{CM}. Bourgade and Dubach found its
+limiting distribution for complex Ginibre matrices \cite{BD}. Osman proved
+that this law is universal, in the bulk and at the edge, for complex matrices
+and for the real eigenvalues of real matrices \cite{OsmanU}, and computed it
+for bulk complex eigenvalues of real matrices with independent entries
+\cite{OsmanR}. These results concern single matrices with independent entries,
+not the coupled matrix considered here.
+
+\paragraph{What is new.}
+Theorem~\ref{th:main} treats the point $z=0$ for two independent iid blocks
+coupled by $c\,I$, $c>0$, whose entry law has a smooth compactly supported
+density and matches the complex Gaussian moments through degree four. The
+real and imaginary parts need not be independent, and the law may depend on
+$n$ under common bounds on the support radius and the density. The marked
+intensity converges in total variation to $2/\pi$ times the law of Disertori
+and Fyodorov. It differs from the finite-$n$ Gaussian intensity by
+$O(n^{-2})$ (Proposition~\ref{prop:replacement}), and the correction of order
+$1/n$ to the limit is explicit, universal and nonzero.
+
+\paragraph{What is not proved.}
+This does not prove the conjecture in Remark~1.6. The theorem is a statement
+at the single point $z=0$: it says nothing about other points of the bulk,
+about points near the origin, or about counts in windows. The entry law must
+have a smooth bounded density with compact support, so discrete laws and laws
+with unbounded support, including those with Gaussian tails, are outside its
+hypotheses (Gaussian blocks themselves are the case treated in \cite{DF}).
+Both off-diagonal blocks are $c\,I$ with $c>0$, and no other coupling block is
+treated. Section~\ref{sec:array} shows that at the point $z=0$ the uniform
+density bound cannot simply be dropped when the law changes with $n$. It does
+not disprove the conjecture, and it says nothing about averages over windows
+for such laws beyond the negligible weight of the event that causes the
+effect.
+
+\paragraph{Method.}
+The intensity at the origin is an average, over the two block directions of
+the eigenvector, of the integral of a squared determinant against row
+densities on affine slices (Section~\ref{sec:integral}).
+Proposition~\ref{prop:replacement} compares it with the Gaussian integral
+with error $O(n^{-2})$. Reflection removes the odd part of the linear row
+error. The remaining sixth-moment contribution cancels to first order between
+the row densities and the projected column variances after averaging over
+directions. Sections~\ref{sec:rows} and~\ref{sec:directions} give the row
+estimates and control the directions with large coordinates, and
+Section~\ref{sec:replacement} contains the comparison. The Gaussian integral
+of Section~\ref{sec:gaussian} then gives both the limit and the first
+correction. Section~\ref{sec:open} lists open problems.
+Figure~\ref{fig:chain} shows how these steps depend on one another.
+
+\begin{figure}[!htbp]
+\centering
+\begin{tikzpicture}[
+  box/.style={draw, rounded corners=2pt, align=center, text width=4.0cm, inner sep=3pt, font=\footnotesize},
+  dep/.style={-{Stealth[length=2mm]}, semithick}]
+\node[box, fill=blue!8] (kr) at (0,0) {Lemma~\ref{lem:KR}\\ intensity at $0$ as an average of row-slice integrals};
+\node[box, fill=blue!8] (row) at (5.2,0) {Lemma~\ref{lem:row}\\ each row form $Q_a$ against its Gaussian form};
+\node[box, fill=blue!8] (even) at (10.4,0) {Lemma~\ref{lem:even}\\ sixth-moment term $Z_a$ of the reflected row};
+\node[box, fill=blue!8] (det) at (0,-2.3) {Lemma~\ref{lem:det}\\ determinant bound, integrable in $p$};
+\node[box, fill=blue!8] (env) at (5.2,-2.3) {Lemma~\ref{lem:envelope}\\ a bound for every direction, with $\E A(a)^n\to1$};
+\node[box, fill=blue!8] (gau) at (0,-4.6) {Section~\ref{sec:gaussian}\\ $\mu_n^G$ as a finite sum};
+\node[box, fill=blue!8] (prop) at (5.2,-4.6) {Proposition~\ref{prop:replacement}\\ $\mu_n$ and $\mu_n^G$ differ by $O(n^{-2})$};
+\node[box, fill=orange!22] (thm) at (2.6,-6.7) {Theorem~\ref{th:main}\\ limit and first correction};
+\node[box, dashed] (arr) at (10.4,-6.7) {Proposition~\ref{prop:array}\\ separate: the density bound cannot simply be dropped};
+\draw[dep] (kr) -- (det);
+\draw[dep] (row) -- (even);
+\draw[dep] (row) -- (env);
+\draw[dep] (env) -- (det);
+\draw[dep] (det) -- (gau);
+\draw[dep] (det) -- (prop);
+\draw[dep] (env) -- (prop);
+\draw[dep] (even) |- (prop);
+\draw[dep] (row.south east) -- (7.8,-1.2) -- (7.8,-3.5) -- (prop.north east);
+\draw[dep] (gau) -- (thm);
+\draw[dep] (prop) -- (thm);
+\end{tikzpicture}
+\caption{The steps of the proof; an arrow points from a result to a step that uses it. Two kinds of input meet in Proposition~\ref{prop:replacement}: estimates for one row at a time (top) and bounds for the whole determinant (left). The dashed box is not used for Theorem~\ref{th:main}.}
+\label{fig:chain}
+\end{figure}
+
+\section{Statement}\label{sec:statement}
+\leavevmode\phantomsection\label{d:X}Let $c>0$ be fixed, and let $X_1,X_2$ be independent $n\times n$ matrices
+of independent copies of a complex variable $\xi$. \leavevmode\phantomsection\label{d:xi}Assume
+that $(\Re\xi,\Im\xi)$ has a $C_c^\infty(\R^2)$ density $f_\xi$ and the same
+joint moments through total degree four as the real and imaginary parts
+of a standard complex Gaussian $g$, of planar density
+$\gamma(t)=\pi^{-1}\exp(-|t|^2)$. \leavevmode\phantomsection\label{d:bounds}The law may be fixed or may depend
+on $n$ subject to common bounds $|\xi|\le R$ almost surely and
+$\|f_\xi\|_\infty\le M_f$. \leavevmode\phantomsection\label{d:H}Let $I_n$ denote the identity
+matrix of size $n$ and put
+\[
+ H=\begin{pmatrix} X_1&cI_n\\ cI_n&X_2\end{pmatrix}.
+\]
+\leavevmode\phantomsection\label{d:marks}For each eigenvalue $z_j$ let $p_j$ be the squared norm of the first
+block of a unit right eigenvector. The spectrum is simple almost surely.
+\leavevmode\phantomsection\label{d:mu}Write $d^2z$ for planar Lebesgue measure and define the continuous
+intensity in $z$ by
+\[
+ \E\sum_{j=1}^{2n}\delta_{(z_j,p_j)}(dz,dp)=d^2z\,\mu_n(z,dp).
+\]
+Continuity against continuous mark tests specifies the version at zero.
+Equivalently, the mark distribution there is the limit of ratios of
+expected counts in shrinking disks when the mean intensity is positive.
+
+Informally, the theorem says that at the origin a large coupled matrix
+divides eigenvector mass between its two blocks as in the Gaussian case.
+The limit law depends on the coupling: in the examples of
+Figure~\ref{fig:law} a weak coupling leaves most of the mass in one block,
+and a strong coupling shares it almost evenly.
+
+\begin{theorem}\label{th:main}
+\leavevmode\phantomsection\label{d:th}Set $q=1-p$, $S=S(p)=q/p+p/q$, $\lambda=c^2$, and
+$I_k(2\lambda)=\sum_{j\ge0}\lambda^{2j+k}/(j!(j+k)!)$ for $k=0,1$.
+Then $\mu_n(0,dp)\to(2/\pi)P_c(p)\,dp$ in total variation on
+$[0,1]$, where
+\[
+ P_c(p)=\frac{\lambda\e^{-\lambda S}}{pq}
+ \left[I_1(2\lambda)+\frac S2 I_0(2\lambda)\right],\qquad 0<p<1 .
+\]
+The density $P_c$ has integral one. In particular the mean intensity
+is positive for all sufficiently large $n$, and the mark law at zero
+converges in total variation to $P_c(p)\,dp$. \leavevmode\phantomsection\label{d:tv}Both total variation
+errors are $O_{c,R,M_f}(1/n)$.
+
+\leavevmode\phantomsection\label{d:mstar}More precisely, put $m_*=2/\pi$, $\widehat\mu_n=\mu_n(0,\cdot)/
+\mu_n(0,[0,1])$ when defined, and
+\[
+ R_c(p)=\frac{\lambda^2\e^{-\lambda S}}{\pi pq}
+       \left[S I_1(2\lambda)+2 I_0(2\lambda)\right],
+ \qquad r_c=\int_0^1 R_c(p)\,dp .
+\]
+In variation norm,
+\begin{align*}
+ \mu_n(0,dp)&=\left[m_*P_c(p)-\frac{R_c(p)}{n}\right]dp
+                  +O_{c,R,M_f}(n^{-2}),\\
+ \widehat\mu_n(dp)&=\left[P_c(p)+\frac{r_c P_c(p)-R_c(p)}{m_* n}\right]dp
+                  +O_{c,R,M_f}(n^{-2}).
+\end{align*}
+Both first corrections are nonzero for every $c>0$.
+\end{theorem}
+
+\begin{figure}[!htbp]
+\centering
+\begin{tikzpicture}[x=11cm,y=1.15cm]
+\draw[->] (0,0) -- (1.05,0) node[right] {$p$};
+\draw[->] (0,0) -- (0,4.75) node[above] {$P_c(p)$};
+\foreach \xv/\lab in {0/0, 0.25/{1/4}, 0.5/{1/2}, 0.75/{3/4}, 1/1}
+  \draw (\xv,0) -- ++(0,-2pt) node[below] {\small$\lab$};
+\foreach \yv in {1,2,3,4}
+  \draw (0,\yv) -- ++(-2pt,0) node[left] {\small$\yv$};
+\draw[blue!75!black, thick] plot[smooth, tension=0.5] coordinates {
+ (0,0) (0.02,0.002) (0.04,0.208) (0.06,0.749) (0.08,1.204) (0.10,1.453) (0.13,1.557) (0.16,1.504)
+ (0.20,1.360) (0.25,1.176) (0.30,1.031) (0.35,0.925) (0.40,0.855) (0.45,0.814) (0.50,0.801)
+ (0.55,0.814) (0.60,0.855) (0.65,0.925) (0.70,1.031) (0.75,1.176) (0.80,1.360) (0.84,1.504)
+ (0.87,1.557) (0.90,1.453) (0.92,1.204) (0.94,0.749) (0.96,0.208) (0.98,0.002) (1,0)};
+\draw[red!75!black, thick, dashed] plot[smooth, tension=0.5] coordinates {
+ (0,0) (0.08,0.002) (0.10,0.015) (0.13,0.089) (0.16,0.252) (0.20,0.574) (0.25,1.025) (0.30,1.425)
+ (0.35,1.730) (0.40,1.938) (0.45,2.057) (0.50,2.095) (0.55,2.057) (0.60,1.938) (0.65,1.730)
+ (0.70,1.425) (0.75,1.025) (0.80,0.574) (0.84,0.252) (0.87,0.089) (0.90,0.015) (0.92,0.002) (1,0)};
+\draw[green!45!black, very thick, densely dotted] plot[smooth, tension=0.5] coordinates {
+ (0,0) (0.20,0.001) (0.25,0.038) (0.30,0.300) (0.35,1.103) (0.40,2.475) (0.45,3.862) (0.50,4.441)
+ (0.55,3.862) (0.60,2.475) (0.65,1.103) (0.70,0.300) (0.75,0.038) (0.80,0.001) (1,0)};
+\draw[blue!75!black, thick] (0.69,4.3) -- (0.75,4.3) node[right, black] {\small$c=1/2$};
+\draw[red!75!black, thick, dashed] (0.69,3.8) -- (0.75,3.8) node[right, black] {\small$c=1$};
+\draw[green!45!black, very thick, densely dotted] (0.69,3.3) -- (0.75,3.3) node[right, black] {\small$c=2$};
+\end{tikzpicture}
+\caption{The limiting mark density $P_c$ of Theorem~\ref{th:main} for three couplings. Each curve is symmetric about $1/2$ and encloses area one. At $c=1/2$ there are two peaks, near $p=0.13$ and $p=0.87$; at $c=1$ and $c=2$ there is one peak at $1/2$, much sharper for $c=2$. All three vanish very fast at $p=0$ and $p=1$ because of the factor $\e^{-\lambda S}$.}
+\label{fig:law}
+\end{figure}
+
+\section{The eigenpair integral}\label{sec:integral}
+\leavevmode\phantomsection\label{d:alg}All vector spaces carry the usual Hermitian metric, $*$ denotes adjoint,
+and \leavevmode\phantomsection\label{d:Q}$X$ denotes a single random row. For a unit column $a$, $y\perp a$
+and $b\in\C$, define the continuous density $Q_a$ by
+\[
+ \int_{\mathcal B} Q_a(t;y,b)\,d^2t
+ =\E[|Xy+b|^2\ind_{\{Xa\in\mathcal B\}}]
+ \quad\text{for Borel }\mathcal B\subseteq\C .
+\]
+Its value at $t$ is the
+integral of the weight against the unnormalized row measure on $Xa=t$,
+obtained by unitary coordinates with first column $a$. The Gaussian
+form is $Q^G_a(t;y,b)=\gamma(t)(\norm{y}^2+|b|^2)$ by independence.
+
+\leavevmode\phantomsection\label{d:uw}Let $u,w$ be independent uniform unit vectors in $\C^n$, set
+$v=(\sqrt p\,u,\sqrt q\,w)$, and let $U,W$ be matrices of orthonormal
+columns spanning $u^\perp,w^\perp$, respectively. Write $N=n-1$.
+\leavevmode\phantomsection\label{d:slice}At zero impose the $2n$ row constraints
+\begin{equation}\label{eq:slice}
+ X_1u=-c\sqrt{q/p}\,w,\qquad X_2w=-c\sqrt{p/q}\,u .
+\end{equation}
+\leavevmode\phantomsection\label{d:F}Define $F(p,u,w)$ as the integral of $|\det M|^2$ against the product
+of the unnormalized row measures on these slices, where
+\begin{equation}\label{eq:M}
+ M=\begin{pmatrix}
+ X_1U&cW&-c w/\sqrt p&\sqrt p\,u\\
+ cU&X_2W& c u/\sqrt q&\sqrt q\,w
+ \end{pmatrix}.
+\end{equation}
+Write $F_G$ for the Gaussian analogue. Neither integral depends on the
+choices of frames.
+Figure~\ref{fig:slice} shows where the constraints \eqref{eq:slice} come
+from, and Figure~\ref{fig:M} shows the block layout of \eqref{eq:M}.
+
+\begin{figure}[!htbp]
+\centering
+\begin{tikzpicture}
+\fill[blue!18] (0,1.5) rectangle (1.5,3);
+\fill[blue!18] (1.5,0) rectangle (3,1.5);
+\fill[orange!60] (0,2.35) rectangle (3,2.55);
+\fill[green!50] (0,0.55) rectangle (3,0.75);
+\draw (0,0) rectangle (3,3);
+\draw (1.5,0) -- (1.5,3);
+\draw (0,1.5) -- (3,1.5);
+\draw[thick] (1.5,3) -- (3,1.5);
+\draw[thick] (0,1.5) -- (1.5,0);
+\node at (0.75,1.9) {$X_1$};
+\node at (2.0,1.9) {$cI_n$};
+\node at (1.05,1.12) {$cI_n$};
+\node at (2.25,1.12) {$X_2$};
+\node[left] at (0,2.45) {\footnotesize row $l$};
+\node[left] at (0,0.65) {\footnotesize row $k$};
+\draw (3.3,0) rectangle (4.25,3);
+\draw (3.3,1.5) -- (4.25,1.5);
+\node at (3.775,2.25) {\small$\sqrt p\,u$};
+\node at (3.775,0.75) {\small$\sqrt q\,w$};
+\node at (4.6,1.5) {$=$};
+\draw (4.95,0) rectangle (5.35,3);
+\node at (5.15,1.5) {$0$};
+\draw[-{Stealth[length=2mm]}] (5.45,2.45) -- (6.15,2.45);
+\draw[-{Stealth[length=2mm]}] (5.45,0.65) -- (6.15,0.65);
+\node[anchor=west] at (6.2,2.45) {\small (row $l$ of $X_1$)\,$u=-c\sqrt{q/p}\;w_l$};
+\node[anchor=west] at (6.2,0.65) {\small (row $k$ of $X_2$)\,$w=-c\sqrt{p/q}\;u_k$};
+\end{tikzpicture}
+\caption{The equation $Hv=0$ with $v=(\sqrt p\,u,\sqrt q\,w)$, read one row at a time. Each row of $X_1$ or $X_2$ meets one linear condition, and its target is a coordinate of the \emph{other} block direction. So when $p$ is away from $0$ and $1$ and the directions have no large coordinate, every target is small. The squared targets add to $\lambda S$.}
+\label{fig:slice}
+\end{figure}
+
+\begin{figure}[!htbp]
+\centering
+\begin{tikzpicture}
+\fill[blue!18] (0,1.5) rectangle (3,3);
+\fill[blue!18] (3,0) rectangle (6,1.5);
+\fill[gray!12] (0,0) rectangle (3,1.5);
+\fill[gray!12] (3,1.5) rectangle (8.7,3);
+\fill[gray!12] (6,0) rectangle (8.7,1.5);
+\fill[orange!60] (0,2.55) rectangle (8.7,2.75);
+\draw (0,0) rectangle (8.7,3);
+\draw (0,1.5) -- (8.7,1.5);
+\draw (3,0) -- (3,3);
+\draw (6,0) -- (6,3);
+\draw (7.5,0) -- (7.5,3);
+\node at (1.5,2.05) {$X_1U$};
+\node at (4.5,2.05) {$cW$};
+\node at (6.75,2.1) {\small$-cw/\sqrt p$};
+\node at (8.1,2.1) {\small$\sqrt p\,u$};
+\node at (1.5,0.75) {$cU$};
+\node at (4.5,0.75) {$X_2W$};
+\node at (6.75,0.75) {\small$cu/\sqrt q$};
+\node at (8.1,0.75) {\small$\sqrt q\,w$};
+\draw[decorate, decoration={brace, amplitude=4pt}] (-0.1,0.05) -- (-0.1,1.45) node[midway, left=5pt] {\small$n$ rows};
+\draw[decorate, decoration={brace, amplitude=4pt}] (-0.1,1.55) -- (-0.1,2.95) node[midway, left=5pt] {\small$n$ rows};
+\draw[decorate, decoration={brace, mirror, amplitude=4pt}] (0.05,-0.1) -- (2.95,-0.1) node[midway, below=5pt] {\small$N$ columns};
+\draw[decorate, decoration={brace, mirror, amplitude=4pt}] (3.05,-0.1) -- (5.95,-0.1) node[midway, below=5pt] {\small$N$ columns};
+\draw[decorate, decoration={brace, mirror, amplitude=4pt}] (6.05,-0.1) -- (8.65,-0.1) node[midway, below=5pt] {\small two columns};
+\draw[-{Stealth[length=2mm]}] (9.2,2.65) -- (8.75,2.65);
+\node[anchor=west] at (9.2,2.65) {\small uses one row of $X_1$};
+\end{tikzpicture}
+\caption{The $2n\times2n$ matrix $M$ of \eqref{eq:M}. Blue blocks are random: rows of $X_1$ or $X_2$ applied to a frame. Grey blocks are fixed once $p,u,w$ are fixed, the last two columns having been simplified by the constraints \eqref{eq:slice}. A row of $M$ involves only one row of $X_1$ or $X_2$, and affinely. This is why the rows can be integrated one at a time.}
+\label{fig:M}
+\end{figure}
+
+\begin{lemma}\label{lem:KR}
+There are no endpoint marks, and
+\begin{equation}\label{eq:KR}
+ \mu_n(0,dp)=\frac{\pi^{2n-1}}{(N!)^2}\E_{u,w}F(p,u,w)\frac{dp}{pq}.
+\end{equation}
+An upper or lower bound on each row form $Q_a$ for all $y\perp a$ and $b\in\C$
+passes to the corresponding integral of the squared determinant by
+successive row integration.
+\end{lemma}
+\begin{proof}
+Nonzero coupling excludes a zero block. The discriminant is a nonzero
+polynomial, as is seen by taking $X_1=X_2$ diagonal with successive
+real entries spaced by more than $2c$. Absolute continuity gives simplicity.
+
+\leavevmode\phantomsection\label{d:proj}Consider $(H-zI_{2n})v=0$ on $\C\times\mathbb{CP}^{2n-1}$ using local
+unit representatives, abbreviating $H-zI_{2n}$ to $H-z$.
+Use the quotient metric from the unit sphere, so
+the projective tangent is $v^\perp$. At a zero a vertical derivative is
+annihilated. In a horizontal orthonormal frame the absolute real
+Jacobian in these variables is
+\[
+ \left|\det\left[(H-z)\binom U0,\ (H-z)\binom0W,\
+ (H-z)\binom{\sqrt q\,u}{-\sqrt p\,w},\ v\right]\right|^2 .
+\]
+Indeed the derivative is complex linear there, with last column $-v$
+up to the displayed sign. This determinant is nonzero exactly at a
+simple eigenvalue, by putting $v$ first in a unitary basis and expanding
+the characteristic polynomial along the first column at that eigenpair.
+
+For clarity, in a chart with $u_k w_l\ne0$, solve for entry $k$ of
+each top row and entry $l$ of each bottom row. The real Jacobian of
+the equations in these entries is $p^n q^n |u_k w_l|^{2n}$. By implicit
+differentiation the change from eigenpair coordinates to the solved
+entries has Jacobian equal to the preceding squared determinant divided
+by this factor. Change of variables with multiplicity counts all simple
+eigenpairs, using a partition of unity in the charts. The singular
+points have zero Jacobian. The factors $|u_k w_l|^{-2n}$ are precisely
+the row slice factors for the two unit directions. The remaining
+weight is $(pq)^{-n}$. At general $z$ the right sides in
+\eqref{eq:slice} acquire $zu,zw$, and $X_j$ in the first two column
+groups of \eqref{eq:M} becomes $X_j-zI_n$. Substitution gives the same
+last two columns.
+
+The sphere volume divided by the phase length $2\pi$ gives projective
+volume $\pi^{2n-1}/(2n-1)!$. Normalized volume is the image of a
+normalized standard Gaussian vector, so the two directions are independent
+uniform and the mass has density $(2n-1)! (pq)^{n-1}/(N!)^2$, by the
+two independent gamma squared norms. This gives \eqref{eq:KR}.
+For fixed $n$ and bounded $z$, compact support bounds both $c\sqrt{q/p}$
+and $c\sqrt{p/q}$ on the slices by an operator norm bound plus $|z|$.
+Continuity follows by local coordinates and dominated convergence.
+For Gaussian entries the projected rows are independent of the constraints,
+and the product density is bounded by a constant times
+$\exp(-c^2 S/2)$ for bounded $z$, by $|x-y|^2\ge |x|^2/2-|y|^2$.
+The remaining determinant moment grows at most polynomially in $(pq)^{-1}$,
+so continuity holds here as well.
+
+Finally, with all other rows fixed the determinant is $Xy+b$ with $y$
+in the frame span of the row's own block. Thus an inequality for
+quadratic forms in $(y,b)$ bounds the integral in that row. Whenever
+the comparison form is a squared linear form averaged over auxiliary
+random variables, use an independent copy for each row. The determinant
+remains affine in every row still to be integrated, which proves the
+comparison by induction.
+\end{proof}
+
+\section{Weighted row densities}\label{sec:rows}
+\leavevmode\phantomsection\label{d:const}Positive constants $C,d$ may change from line to line and may depend
+only on $R,M_f$. They are independent of dimension, the vectors
+and derivatives of $f_\xi$. \leavevmode\phantomsection\label{d:mAB}Write
+\[
+ m=m(a)=\max_j|a_j|,\quad A_k=A_k(a)=\sum_j|a_j|^k,\qquad
+ B_k=B_k(a,y)=\sum_j|a_j|^k|y_j|^2 .
+\]
+\begin{lemma}\label{lem:row}
+\leavevmode\phantomsection\label{d:Bbeta}There are $B\ge1$ and $0<\beta<1$ such that for all unit $a$ and
+$y\perp a$,
+\begin{align}
+ Q_a(t;y,b)&\le \pi^{-1}B\e^{-\beta|t|^2}(\norm{y}^2+|b|^2),
+   \label{eq:rough}\\
+ |Q_a(t;y,b)-Q_a^G(t;y,b)|&\le C m(a)^3(\norm{y}^2+|b|^2)
+       \qquad (m(a)\le 1/10). \label{eq:close}
+\end{align}
+When $m\le1/10$ and $|t|\le1$, a more precise bound is
+\begin{equation}\label{eq:precise}
+ |Q_a-Q_a^G|\le C\gamma(t)\left[
+ (A_6+|t|^4)(\norm{y}^2+|b|^2)+B_4+\sqrt{A_8}\,|b|\,\norm{y}\right].
+\end{equation}
+\end{lemma}
+\begin{proof}
+Normalize $\norm{y}^2+|b|^2=1$, the zero case being trivial. \leavevmode\phantomsection\label{d:tail}A row
+sum $Xh$ with $\norm{h}\le1$ has
+$\Prob(|Xh|\ge s)\le C\e^{-d s^2}$ for some $d>0$.
+Indeed each real component of each centered summand is bounded by
+$R|h_j|$ by the support bound. By convexity its exponential moment
+at $\tau\in\R$ is bounded by
+$\cosh(\tau R|h_j|)\le\exp(\tau^2 R^2 |h_j|^2/2)$.
+Multiply, optimize and use the two components. In particular fourth
+moments are bounded uniformly.
+
+\leavevmode\phantomsection\label{d:phi}For $\zeta=\xi$ or $g$ its planar characteristic function
+$\phi_\zeta(h)=\E\exp(i\Re(\bar h\zeta))$ satisfies
+\begin{equation}\label{eq:fourier}
+ |\phi_\zeta(h)|\le \e^{-d\min(|h|^2,1)},\qquad
+ \int_{\C}|\phi_\zeta(h)|^\ell\,d^2h\le C/\ell\quad(\ell\ge2).
+\end{equation}
+For $g$ these follow from $\phi_g(h)=\e^{-|h|^2/4}$. For $\xi$,
+Taylor expansion gives $1-|h|^2/4+O_R(|h|^3)$ near zero. For
+$|h|\ge h_*>0$, project $\xi$ onto the real direction $h/|h|$.
+The projection has density at most $2RM_f$ on $[-R,R]$. For any angle
+$\theta$ and $0<\delta<1$, the part of this interval where
+$|h|x-\theta$ is within $\delta$ of $2\pi\mathbb Z$ has length at most
+$2\delta(R/\pi+2/h_*)$, by counting intervals. Choose $\delta$ so
+that this event has probability at most $1/2$. Taking $\theta$ to be
+the argument of a nonzero $\phi_\xi(h)$ gives
+$|\phi_\xi(h)|\le (1+\cos\delta)/2$. This proves the first bound.
+For the second, integrate the Gaussian bound on $|h|\le1$ and use
+$\int|\phi_\xi|^2=(2\pi)^2\int f_\xi^2\le(2\pi)^2 M_f$
+and the first bound to power $\ell-2$ outside.
+
+\leavevmode\phantomsection\label{d:group}In a group $G$ of indices with squared mass $s=\sum_{j\in G}|a_j|^2$
+and $\max_{j\in G}|a_j|^2\le s/2$, omit zero coefficients and assume
+$s>0$. For any mixture of independent entries $\zeta_j$ of the two
+types, H\"older's inequality with exponents $\ell_j=s/|a_j|^2$ gives
+\begin{equation}\label{eq:group}
+ \int_{\C}\prod_{j\in G}|\phi_{\zeta_j}(\bar a_j h)|\,d^2h
+ \le\prod_{j\in G}\left(\frac{C}{\ell_j|a_j|^2}\right)^{1/\ell_j}
+ = C/s .
+\end{equation}
+When $m=m(a)\le1/10$, a second useful bound on the product is
+$\exp(-ds\min(|h|^2,m^{-2}))$ by \eqref{eq:fourier}.
+
+For \eqref{eq:close} and \eqref{eq:precise} let $m\le1/10$.
+Consider the transform $\E[|Xy+b|^2\exp(i\Re(\bar h Xa))]$.
+Even after excluding up to two indices, the remaining indices can
+be split into six groups of squared $a$-mass at least $1/10$ each.
+Greedily fill five groups up to $1/10$ with overshoot at most $1/100$
+each and take the remainder. Expand the weight in the six partial sums
+of $Xy$, the excluded entries and $b$. At most two groups in any term
+carry weights, with absolute expectations bounded by Cauchy--Schwarz
+and second moments. For $|h|>1/m$ take no exclusions. For each of
+the two full transforms use \eqref{eq:group} on one untouched group
+and $\exp(-d/(10m^2))$ on another. The integrated tail is $O(m^6)$.
+Figure~\ref{fig:groups} shows the split.
+
+\begin{figure}[!htbp]
+\centering
+\begin{tikzpicture}
+\fill[gray!65] (0,0) rectangle (0.28,0.7);
+\fill[blue!12] (0.28,0) rectangle (14,0.7);
+\fill[orange!55] (1.75,0) rectangle (3.22,0.7);
+\fill[orange!55] (4.69,0) rectangle (6.16,0.7);
+\draw (0,0) rectangle (14,0.7);
+\foreach \xv in {0.28,1.75,3.22,4.69,6.16,7.63}
+  \draw (\xv,0) -- (\xv,0.7);
+\node at (1.015,0.35) {$G_1$};
+\node at (2.485,0.35) {$G_2$};
+\node at (3.955,0.35) {$G_3$};
+\node at (5.425,0.35) {$G_4$};
+\node at (6.895,0.35) {$G_5$};
+\node at (10.8,0.35) {$G_6$};
+\node[below] at (0,0) {\small$0$};
+\node[below] at (14,0) {\small$1$};
+\draw[decorate, decoration={brace, amplitude=4pt}] (0.3,0.8) -- (7.6,0.8) node[midway, above=5pt] {\small five groups, each of squared mass in $[1/10,\,11/100]$};
+\draw[decorate, decoration={brace, amplitude=4pt}] (7.66,0.8) -- (14,0.8) node[midway, above=5pt] {\small remainder, at least $43/100$};
+\draw[-{Stealth[length=2mm]}] (0.14,-0.55) -- (0.14,-0.05);
+\node[align=center, anchor=north] at (0.45,-0.55) {\footnotesize excluded\\ \footnotesize$\le 2/100$};
+\draw[-{Stealth[length=2mm]}] (3.4,-0.55) -- (2.55,-0.05);
+\draw[-{Stealth[length=2mm]}] (4.5,-0.55) -- (5.35,-0.05);
+\node[align=center, anchor=north, text width=4.8cm] at (3.95,-0.55) {\footnotesize the weight of this term sits here (never more than two groups)};
+\node[align=center, anchor=north, text width=5.6cm] at (10.6,-0.55) {\footnotesize untouched: $G_1,G_3,G_5,G_6$, total squared mass at least $2/5$, giving $\e^{-2d|h|^2/5}$};
+\end{tikzpicture}
+\caption{The squared mass $\sum_j|a_j|^2=1$ cut into groups when $m(a)\le1/10$ (widths to scale, one choice of the two weighted groups). Because no single coefficient carries more than $1/100$, the greedy filling overshoots each level only slightly and six groups survive the two exclusions. At least four of them are free of the weight and supply all the Fourier decay.}
+\label{fig:groups}
+\end{figure}
+
+\leavevmode\phantomsection\label{d:Delta}On $|h|\le1/m$ put $\Delta=\mathcal L(\xi)-\mathcal L(g)$, the signed
+difference of laws. Telescope the product of entry laws once, then
+telescope the non-Gaussian factors in each summand once more. The
+difference is the sum of terms with one $\Delta$ and all other entries
+Gaussian, plus terms with two $\Delta$'s and all remaining entries of
+either type. Each unordered pair occurs once, as the first telescope
+leaves original laws only to the left of the replaced entry. Exclude
+the one or two indicated indices when grouping. The untouched groups
+give a factor at most $\e^{-2d|h|^2/5}$.
+Figure~\ref{fig:tele} writes out the two telescopes for four entries.
+
+\begin{figure}[!htbp]
+\centering
+\begin{tikzpicture}
+\def\tcell#1#2#3#4{\filldraw[fill=#3, draw=black] ({#1},{#2}) rectangle ({#1+0.42},{#2+0.5});
+  \node[font=\small] at ({#1+0.21},{#2+0.25}) {#4};}
+\def\Xc#1#2{\tcell{#1}{#2}{blue!18}{$\xi$}}
+\def\Gc#1#2{\tcell{#1}{#2}{white}{$g$}}
+\def\Dc#1#2{\tcell{#1}{#2}{red!28}{$\Delta$}}
+\def\word#1#2#3#4#5#6{#3{#1}{#2}#4{#1+0.42}{#2}#5{#1+0.84}{#2}#6{#1+1.26}{#2}}
+\word{0}{0}\Dc\Gc\Gc\Gc
+\word{2.5}{0}\Dc\Gc\Gc\Gc
+\word{0}{-0.8}\Xc\Dc\Gc\Gc
+\word{2.5}{-0.8}\Gc\Dc\Gc\Gc
+\word{4.9}{-0.8}\Dc\Dc\Gc\Gc
+\word{0}{-1.6}\Xc\Xc\Dc\Gc
+\word{2.5}{-1.6}\Gc\Gc\Dc\Gc
+\word{4.9}{-1.6}\Dc\Gc\Dc\Gc
+\word{7.2}{-1.6}\Xc\Dc\Dc\Gc
+\word{0}{-2.4}\Xc\Xc\Xc\Dc
+\word{2.5}{-2.4}\Gc\Gc\Gc\Dc
+\word{4.9}{-2.4}\Dc\Gc\Gc\Dc
+\word{7.2}{-2.4}\Xc\Dc\Gc\Dc
+\word{9.5}{-2.4}\Xc\Xc\Dc\Dc
+\foreach \yv in {0.25,-0.55,-1.35,-2.15} \node at (2.09,\yv) {$=$};
+\foreach \yv in {-0.55,-1.35,-2.15} \node at (4.54,\yv) {$+$};
+\foreach \yv in {-1.35,-2.15} \node at (6.89,\yv) {$+$};
+\node at (9.19,-2.15) {$+$};
+\node[left] at (-0.15,0.25) {\small$j=1$};
+\node[left] at (-0.15,-0.55) {\small$j=2$};
+\node[left] at (-0.15,-1.35) {\small$j=3$};
+\node[left] at (-0.15,-2.15) {\small$j=4$};
+\node at (0.84,0.9) {\small first telescope};
+\node at (3.34,0.9) {\small one $\Delta$, rest $g$};
+\node at (8.05,0.9) {\small two $\Delta$'s};
+\end{tikzpicture}
+\caption{$\mathcal L(\xi)^{\otimes4}-\mathcal L(g)^{\otimes4}$, one box per entry. The sum of the left column is the difference; each of its terms is then rewritten as the sum to its right. There are four single terms, whose other entries are all Gaussian, and six double terms, one for each pair of positions. Only the single terms need the finer expansion.}
+\label{fig:tele}
+\end{figure}
+
+For an excluded index $j$ contributing degree $k=0,1,2$ to the weight,
+expand its exponential through degree $4-k$. These terms integrate to
+zero against $\Delta$ by moment matching. The remainder, including
+the weight from this index, costs at most
+$C|y_j|^k(|a_j||h|)^{5-k}$ by fifth absolute moments. Now
+\[
+ A_5\le m^3,\qquad
+ \sum_j |y_j||a_j|^4\le\sqrt{A_8}\le m^3,\qquad B_3\le m^3 .
+\]
+Thus after summation and integration the single terms cost $O(m^3)$
+and the double terms $O(m^6)$, since the two nonnegative bounds can
+be summed separately and all powers of $|h|$ are integrable against
+the Gaussian factor. Fourier inversion proves \eqref{eq:close}.
+The densities are continuous by solving for a nonzero coefficient,
+and $a^*y=0$ gives the Gaussian form.
+
+For \eqref{eq:precise} only the single terms need refinement, since
+$m^6\le A_6$. The mixed weight $2\Re(\bar b Xy)$ costs at most
+$C|b|\norm{y}(A_5+\sqrt{A_8})$ by the same argument with degrees zero
+and one, and $A_5\le\sqrt{A_8}$ by $A_2=1$. For $|Xy|^2$ and $|b|^2$,
+retain the term of degree $5-k$ of the exponential at $j$. Its product
+with the transform of the remaining Gaussian weight is odd under
+$h\mapsto-h$. Indeed the former sign is $(-1)^{5-k}$ and the latter
+is $(-1)^k$ by simultaneous negation of the remaining entries, since
+the total degree of the weight is even. Its inverse transform on this
+disk therefore gains a factor $|t||h|$ in the integrand by subtracting
+one from $\exp(-i\Re(\bar h t))$. The next remainder costs
+$C|y_j|^k(|a_j||h|)^{6-k}$ by sixth absolute moments. Summing as before
+gives a bound
+\[
+ C\big[A_6+B_4+|t|(A_5+B_3)\big],
+\]
+since $\sum_j|y_j||a_j|^l\le (A_{l+1} B_{l-1})^{1/2}$ for $l=4,5$.
+Apply $|t|x^3\le(3x^4+|t|^4)/4$ with $x=|a_j|$ and weights
+$|a_j|^2$ or $|y_j|^2$. On $|t|\le1$ the density $\gamma(t)$ is
+bounded below by $\e^{-1}/\pi$. Restoring homogeneity gives
+\eqref{eq:precise}.
+
+For \eqref{eq:rough}, if $m(a)>1/10$, solve for a largest coordinate.
+Its density costs at most $100\|f_\xi\|_\infty$.
+On its support the other summands of $Xa$ have sum of modulus at least
+$|t|-R$. \leavevmode\phantomsection\label{d:rest}The weight is bounded by $C(1+|X_{\rm rest}y_{\rm rest}|^2)$,
+where the subscript omits the solved entry. Cauchy--Schwarz with the
+fourth moment and the tail estimate gives the result.
+
+If $m(a)\le1/10$, split the indices into two sets each of squared
+$a$-mass at least $2/5$, by stopping the first at $2/5$. In each set
+the density of its partial sum of $Xa$, unweighted or weighted by
+the squared modulus of its partial sum of $Xy$, is uniformly bounded.
+Indeed split the set further into four groups of squared mass at least
+$1/20$ by the same greedy rule. Expanding the weight leaves at least
+two untouched groups, giving a uniform Fourier $L^1$ bound by
+\eqref{eq:group} since $1/100<(1/20)/2$. Both of these measures have mass outside radius $s$
+at most $C\e^{-d' s^2}$ by Cauchy--Schwarz and the preceding tail bound,
+for some $d'>0$. The full weight is at most three times the sum of
+$|b|^2$ and the two partial squared moduli. Each resulting convolution
+at $t$ is bounded by the sum of a tail mass times the other density
+supremum in both orders, since one argument has modulus at least $|t|/2$.
+This proves \eqref{eq:rough}.
+\end{proof}
+
+\begin{lemma}\label{lem:even}
+\leavevmode\phantomsection\label{d:even}Let $Q_a^{\rm ev}$ be the arithmetic mean of the forms for $X$ and
+$-X$. Write $L=\norm{y}^2+|b|^2$, $\kappa=\E|\xi|^6-6$, and
+\[
+ Z_a(y,b)=\frac{\kappa}{6}(3 B_4-A_6 L).
+\]
+For $m\le1/10$, $|t|\le1$ and $y\perp a$,
+\begin{equation}\label{eq:even}
+ \left|\frac{Q_a^{\rm ev}(t;y,b)}{\gamma(t)}-L-Z_a(y,b)\right|
+ \le C\big[(A_8+|t|^2 A_6)L+B_6+|t|^2 B_4
+       +|t|\sqrt{A_{10}}\,|b|\norm{y}\big].
+\end{equation}
+\end{lemma}
+\begin{proof}
+Normalize $L=1$. In the double telescoping argument of
+Lemma~\ref{lem:row}, the two-difference terms on $|h|\le1/m$ cost
+$O(A_8+B_6)$ in integrated absolute value. In fact the bounds for
+degrees $0,1,2$ on one index, summed in that index and omitting powers
+of $|h|$, are $A_5,\sqrt{A_8},B_3$, respectively. Their pairwise
+products are bounded by $A_8+B_6$ since $A_5^2\le A_8$ and
+$B_3^2\le B_6$. The full transforms outside this disk cost
+$O(m^8)=O(A_8)$ by the exponential tail in that proof.
+
+\leavevmode\phantomsection\label{d:Dev}In the single-difference terms all remaining entries are Gaussian.
+Averaging the two signs replaces $\Delta$ there by the symmetric
+signed measure
+$\Delta_{\rm ev}=(\mathcal L(\xi)+\mathcal L(-\xi))/2-\mathcal L(g)$,
+which annihilates polynomials through degree five.
+The single terms can be integrated on the whole frequency plane.
+Indeed the remaining Gaussian transform, with any of the remaining
+weights, is a polynomial of degree at most two times
+$\exp(-(1-|a_j|^2)|h|^2/4)$ with uniformly bounded coefficients
+by Gaussian differentiation. For an index of weight degree $k$
+the new Taylor bound is $C|y_j|^k(|a_j||h|)^{6-k}$. Summing gives,
+apart from a fixed polynomial in $|h|$ times a Gaussian,
+\[
+ C(A_6+B_4)\quad\text{for }|Xy|^2+|b|^2,\qquad
+ C\sqrt{A_{10}}\,|b|\norm{y}\quad\text{for }2\Re(\bar b Xy).
+\]
+Here $\sum |y_j||a_j|^5\le\sqrt{A_6B_4}$ for the first bound,
+and $A_6\le\sqrt{A_{10}}$ for the second. These estimates also
+bound the added frequency tails by $O(m^8)$. The first transform
+is even in $h$ and the second odd. Thus moving the inverse transform
+from zero to $t$ costs the respective bounds times $C|t|^2$ and
+$C|t|$, by subtracting one from the cosine and bounding the sine.
+Division by $\gamma(t)$ preserves these errors since
+$\gamma(0)/\gamma(t)=1+O(|t|^2)$ on the specified disk and the
+mixed term vanishes at zero.
+
+\leavevmode\phantomsection\label{d:vzero}It remains to evaluate the single terms at zero. Fix the exceptional
+entry $j$ at $x$, put $s=|a_j|^2$ and $v_0=1-s\ge99/100$.
+Conditional on $Xa=0$, the Gaussian remainder gives $Xy$ mean
+$xy_j/v_0$ and variance $\norm{y}^2-|y_j|^2/v_0$, since the covariance
+of the two remaining sums is $-y_j\bar a_j$. The single term divided
+by $\gamma(0)$ is therefore
+\[
+ \int \frac{\e^{-s|x|^2/v_0}}{v_0}
+ \left[\norm{y}^2-\frac{|y_j|^2}{v_0}
+       +\left|b+\frac{x y_j}{v_0}\right|^2\right]d\Delta_{\rm ev}(x).
+\]
+The odd integrand terms vanish. Taylor expansion of the exponential
+against $1$ and against $|x|^2$ gives first surviving terms
+$-\kappa s^3/(6v_0^3)$ and $\kappa s^2/(2v_0^2)$ respectively, since
+$\E|g|^6=6$. The remainders are $O(s^4)$ and $O(s^3)$ by the
+eighth moments. Using $v_0^{-l}=1+O_l(s)$ for fixed $l$, the result is
+\[
+ \frac{\kappa}{6}\left(3s^2|y_j|^2-s^3 L\right)
+       +O(s^4 L+s^3|y_j|^2).
+\]
+Summation and homogeneity prove \eqref{eq:even}.
+\end{proof}
+
+\section{Integration over directions}\label{sec:directions}
+A scalar row bound enters the determinant estimate to the power $n$.
+A larger variance on a bounded number of columns costs only a bounded
+factor. This distinction allows a strict gain on the remaining columns.
+\begin{lemma}\label{lem:envelope}
+\leavevmode\phantomsection\label{d:env}There are constants $\alpha>0$, $D\ge1$, an integer $K$, and for
+each unit $a$ a scalar $A(a)\ge1$ and an orthogonal projection $P_a$
+on $a^\perp$ of rank at most $K$, such that
+\begin{equation}\label{eq:env}
+ Q_a(t;y,b)\le\frac{A(a)}{\pi}\e^{-\alpha|t|^2}
+ \left(\norm{(I-P_a)y}^2+D\norm{P_a y}^2+D|b|^2\right).
+\end{equation}
+For $a$ uniform on the complex unit sphere,
+\leavevmode\phantomsection\label{d:AD}%
+\begin{equation}\label{eq:mass}
+ \E A(a)^n=1+o(1),\qquad
+ \E[A(a)^n\ind_{\{m(a)>n^{-2/5}\}}]=O(n^{-2}).
+\end{equation}
+\end{lemma}
+\begin{proof}
+\leavevmode\phantomsection\label{d:radius}Take $\alpha=\beta/2$ and choose $\rho$ so large that
+$B\e^{-(\beta-\alpha)\rho^2}\le1/4$. When $|t|\ge \rho$,
+\eqref{eq:rough} already suffices with $A=1$. \leavevmode\phantomsection\label{d:mzero}For $|t|\le \rho$ and
+$m=m(a)\le1/10$, \eqref{eq:close} gives the bound with
+$A=1+C_0 m^3$, $P_a=0$, and $D=1$, for a fixed $C_0$.
+Use this choice up to a threshold $m_0\in(0,1/10)$ so small that
+$C_0m_0\le1/4$.
+
+\leavevmode\phantomsection\label{d:J}Now suppose $m>m_0$. Fix $0<r_0<1/(2B)$. Select a threshold
+$0<\delta<m_0$ below, and write
+\[
+ J=\{j:|a_j|>\delta\},\quad k=|J|\le K=\lceil\delta^{-2}\rceil,
+ \qquad r=\sum_{j\notin J}|a_j|^2 .
+\]
+For $r<r_0$ take $A=B$ and $P_a=0$. Otherwise let
+$E=\{y\perp a:y_j=0\ (j\in J)\}$ and let $P_a$ project in $a^\perp$
+onto the orthogonal complement of $E$. Its rank is $k$ since $r>0$.
+
+\leavevmode\phantomsection\label{d:T}For $y\in E$, condition on the entries in $J$ and put
+$T=\sum_{j\in J} a_j X_j$, where $X_j$ here denotes row entry $j$.
+The remaining unit coefficient vector has maximum coordinate at most
+$\delta/\sqrt{r_0}$. Taking this below $1/10$, \eqref{eq:close} after
+rescaling implies
+\begin{equation}\label{eq:gap}
+ Q_a(t;y,0)\le\frac{\norm{y}^2}{\pi r}
+ \left[\E\e^{-|t-T|^2/r}+\pi C(\delta/\sqrt{r_0})^3\right].
+\end{equation}
+The density of $T$ is bounded by
+$M_0=M_f/m_0^2$ by conditioning on all
+but a largest coefficient. Choose $h_0>0$ with $\pi h_0^2 M_0\le1/2$.
+Since $r\le1$, the expectation is at most
+$1-\eta$, where $\eta=(1-\e^{-h_0^2})/2>0$. Fix $\delta$ so the
+error is at most $\eta/4$. All these choices are independent of $n$.
+Figure~\ref{fig:large} illustrates the large coordinates and the gain.
+\begin{figure}[!htbp]
+\centering
+\begin{tikzpicture}
+\fill[orange!70] (0.3,0) rectangle (0.65,3.0);
+\fill[orange!70] (0.9,0) rectangle (1.25,2.5);
+\foreach \xv in {1.8,2.2,2.6,3.0,4.0,4.4}
+  \fill[blue!65] (\xv,0) rectangle ({\xv+0.25},0.16);
+\node at (3.6,0.1) {$\cdots$};
+\draw[->] (0,0) -- (4.9,0);
+\draw[->] (0,0) -- (0,3.7) node[left] {\small$|a_j|$};
+\draw[dashed] (0,0.55) -- (4.8,0.55) node[right] {\small$\delta$};
+\node[above] at (0.475,3.0) {\footnotesize$0.6$};
+\node[above] at (1.075,2.5) {\footnotesize$0.5$};
+\draw[decorate, decoration={brace, amplitude=4pt}] (0.3,3.45) -- (1.25,3.45) node[midway, above=5pt] {\small$J$, $k=2$};
+\draw[decorate, decoration={brace, amplitude=4pt}] (1.8,0.75) -- (4.65,0.75) node[midway, above=5pt, align=center] {\footnotesize 390 entries of size $\sqrt{0.001}$\\ \footnotesize$r=0.39$};
+\begin{scope}[shift={(7.0cm,0cm)}, x=2.6cm, y=3cm]
+\draw[->] (0,0) -- (2.45,0);
+\draw[->] (0,0) -- (0,1.25);
+\node[anchor=north] at (2.25,-0.03) {\small$|t-T|$};
+\node[left] at (0,1) {\small$1$};
+\node[below] at (1,0) {\small$h_0$};
+\node[left] at (0,0.368) {\small$\e^{-h_0^2}$};
+\draw[dotted] (0,0.368) -- (1,0.368);
+\draw[very thick] (0,1) -- (1,1);
+\draw[very thick] (1,0.368) -- (2.4,0.368);
+\draw[dashed] (1,0) -- (1,1);
+\draw[blue!75!black, thick] plot[smooth] coordinates {(0,1) (0.25,0.939) (0.5,0.779) (0.75,0.570) (1,0.368) (1.25,0.210) (1.5,0.105) (1.75,0.047) (2,0.018) (2.4,0.003)};
+\draw[red!75!black, thick, densely dashed] plot[smooth] coordinates {(0,1) (0.25,0.882) (0.5,0.607) (0.75,0.325) (1,0.135) (1.25,0.044) (1.5,0.011) (2,0.000) (2.4,0.000)};
+\node at (0.7,1.17) {\footnotesize$\Prob(|t-T|<h_0)\le 1/2$};
+\draw[very thick] (1.45,1.05) -- (1.65,1.05) node[right] {\footnotesize step bound};
+\draw[blue!75!black, thick] (1.45,0.85) -- (1.65,0.85) node[right, black] {\footnotesize$r=1$};
+\draw[red!75!black, thick, densely dashed] (1.45,0.65) -- (1.65,0.65) node[right, black] {\footnotesize$r=1/2$};
+\end{scope}
+\end{tikzpicture}
+\caption{Left: an example with $a_1=0.6$, $a_2=0.5$ and $390$ small coordinates (the line $\delta$ is schematic). The large ones are set aside, for test vectors $y\in E$; the rest, rescaled by $\sqrt r$, has largest coordinate about $0.05$, so it is nearly Gaussian with the smaller variance $r$. Right: that Gaussian factor $\e^{-|t-T|^2/r}$ lies under the step for every $r\le1$. Since $T$ has a bounded density it cannot sit near $t$ more than half the time, so the average stays strictly below $1$.}
+\label{fig:large}
+\end{figure}
+\leavevmode\phantomsection\label{d:eps}Pointwise on the row slice apply
+$|z_1+z_2|^2\le(1+\epsilon)|z_1|^2+(1+1/\epsilon)|z_2|^2$
+to the contributions of $(I-P_a)y$ and $(P_a y,b)$, respectively.
+Choose $\epsilon>0$ with $(1+\epsilon)(1-3\eta/4)\le1-\eta/2$.
+Use \eqref{eq:rough} for the second contribution. Decrease $\alpha>0$
+if necessary so that $(1-\eta/2)\e^{\alpha \rho^2}\le1-\eta/4$.
+Then \eqref{eq:env} holds with
+\[
+ A=\max\{1,(1-\eta/4)/r\},\qquad D=(1+1/\epsilon)B .
+\]
+The earlier cases remain valid with this $D$ and smaller $\alpha$.
+
+To prove \eqref{eq:mass}, the normalized exponential coordinates
+$|a_j|^2$ are uniform on the simplex. Hence
+$\Prob(m>x)\le n(1-x^2)^{n-1}$ for $0\le x<1$.
+On $m\le n^{-2/5}$ the bound $A^n\le\exp(C_0 n^{-1/5})$ holds
+for large $n$. On $n^{-2/5}<m\le m_0$ use $A^n\le\e^{nm^2/4}$.
+On $j\le nm^2<j+1$ this weighted probability is bounded by
+$n\exp((j+1)/4-(1-1/n)j)$. Summing for integers $j\ge n^{1/5}-1$
+gives $O(n^2\e^{-n^{1/5}/3})$ for large $n$.
+
+For $m>m_0$ take $n>K$ and sum over all possible nonempty $J$.
+For a fixed set of size $k$ the remaining squared mass has density
+\[
+ \frac{(n-1)!}{(n-k-1)!(k-1)!}r^{n-k-1}(1-r)^{k-1},\qquad 0<r<1,
+\]
+before imposing the selection rule. This follows by grouping the
+independent exponentials before normalization. There are at most
+$K n^K$ sets. The part $r<r_0$ costs at most a polynomial in $n$
+times $(B r_0)^n$. On $r\ge r_0$ the selection implies
+$r\le1-m_0^2$, so $r A\le\max(1-m_0^2,1-\eta/4)<1$.
+The remaining factor $r^{-k-1}$ is bounded by $r_0^{-K-1}$.
+Both contributions decay exponentially. Since $A\ge1$, this proves both
+claims.
+\end{proof}
+
+\section{Determinants and replacement}\label{sec:replacement}
+\begin{lemma}\label{lem:det}
+\leavevmode\phantomsection\label{d:det}For some constant $C_{c,R,M_f}$ independent of $n,p,u,w$,
+\begin{equation}\label{eq:maj}
+ F(p,u,w)\le
+ \frac{(N!)^2}{\pi^{2n}}\,\frac{C_{c,R,M_f}}{pq}
+ \e^{-\alpha\lambda S} A(u)^n A(w)^n .
+\end{equation}
+For $F_G$ the same holds with $A=1$ and $\alpha=1$.
+\end{lemma}
+\begin{proof}
+Choose the columns of $U,W$ to diagonalize the respective projections in
+Lemma~\ref{lem:envelope}. The form in parentheses in \eqref{eq:env}
+is realized by using independent centered complex Gaussian entries
+in the projected random row, with variances $D$ in the exceptional
+columns and $1$ elsewhere, and multiplying the deterministic part of
+the row by $\sqrt D$. Thus by Lemma~\ref{lem:KR} it remains to bound
+the mean squared determinant in this model. The scalar factors multiply
+to $\pi^{-2n}A(u)^n A(w)^n\e^{-\alpha\lambda S}$ since the squared
+targets sum to $\lambda S$.
+
+Split each of the first $2N$ columns into random and deterministic parts.
+In the determinant expansion let $I,J\subseteq\{1,\ldots,N\}$ be the
+indices taken deterministically in the first and second group, with
+$i=|I|,j=|J|$. Distinct choices are orthogonal in expectation since
+some centered independent column occurs in just one term. Expand the
+random columns in top and bottom row minors. Only identical row sets
+survive in a product with a conjugate minor, again by centering and
+independence. The expected squared minors contribute
+$(N-i)!(N-j)!$ times the product of their column variances, at most
+$D^{2K}$ times those factorials, by permutation expansion.
+Each remaining deterministic row set determines the omitted top
+and bottom rows uniquely. The sum of squared deterministic minors is
+therefore bounded by the Gram determinant of the deterministic
+columns by Cauchy--Binet.
+Their first $i+j$ squared norms equal $D\lambda$, and their last two
+equal $D\lambda/(pq)$ and $D$. Hadamard's inequality and summation
+over $I,J$ therefore bound the mean squared determinant by
+\[
+ (N!)^2 D^{2K}\frac{D^2\lambda}{pq}
+ \sum_{i,j=0}^N \frac{(D\lambda)^{i+j}}{i!j!}
+ \le (N!)^2 D^{2K+2}\frac{\lambda\e^{2D\lambda}}{pq}.
+\]
+For Gaussian rows the argument applies directly with $D=1$.
+\end{proof}
+
+The picture behind the next statement is this. After averaging over the
+two signs of the entries, a single row differs from its Gaussian form, to
+leading order, by a sixth-moment term of relative
+size about $n^{-2}$ for a typical direction, and there are $2n$ rows, so
+one would expect an error of order $1/n$. The better rate comes from a
+cancellation, on average over directions, between that row term and the
+variances of the projected columns.
+
+\begin{proposition}\label{prop:replacement}
+\leavevmode\phantomsection\label{d:muG}If $\mu_n^G$ is the intensity for Gaussian blocks, then
+\[
+ \|\mu_n(0,\cdot)-\mu_n^G(0,\cdot)\|_{\rm TV}
+      =O_{c,R,M_f}(n^{-2}),
+\]
+where the norm is the total mass of the variation measure.
+\end{proposition}
+\begin{proof}
+Equations \eqref{eq:KR}, \eqref{eq:mass} and \eqref{eq:maj}, using
+independence of $u,w$, give the common integrable bound
+\[
+ C_{c,R,M_f} (pq)^{-2}\e^{-\alpha\lambda S}\,dp
+\]
+for large $n$, since $S=1/(pq)-2$ and $\lambda>0$. For either measure
+the contribution with $\max(m(u),m(w))>n^{-2/5}$ is $O(n^{-2})$ times
+this bound by a union bound and \eqref{eq:mass}.
+For convergence alone, fix $p\in(0,1)$. Every target then has modulus at most
+$c\max(\sqrt{q/p},\sqrt{p/q})$. \leavevmode\phantomsection\label{d:epsn}On the remaining directions,
+\eqref{eq:close} gives the form inequalities
+\[
+ (1-\varepsilon_n)Q^G\le Q\le(1+\varepsilon_n)Q^G,\qquad
+ \varepsilon_n=C_{c,p,R,M_f}n^{-6/5},
+\]
+because the Gaussian density has a positive minimum on this disk.
+Successive integration raises these factors to the power $2n$, giving
+pointwise convergence of the difference to zero and hence convergence
+in variation by domination.
+
+For the rate we also discard $\min(p,q)<n^{-1/4}$. The integral of
+the common bound there is $O_{c,R,M_f}(n^{-2})$ by exponential decay in
+$1/\min(p,q)$. On the remaining region each target in \eqref{eq:slice}
+has $|t|\le c n^{1/8-2/5}$. Call this restricted range of directions
+and masses the good region.
+Figure~\ref{fig:region} shows the pieces.
+
+\begin{figure}[!htbp]
+\centering
+\begin{tikzpicture}[x=9cm,y=4.5cm]
+\fill[gray!22] (0,0.38) rectangle (1,1);
+\fill[orange!28] (0,0) rectangle (0.17,0.38);
+\fill[orange!28] (0.83,0) rectangle (1,0.38);
+\fill[green!18] (0.17,0) rectangle (0.83,0.38);
+\draw (0,0) rectangle (1,1);
+\draw (0,0.38) -- (1,0.38);
+\draw (0.17,0) -- (0.17,0.38);
+\draw (0.83,0) -- (0.83,0.38);
+\node[align=center] at (0.5,0.69) {\small discarded: a direction has a large coordinate\\ \small cost $O(n^{-2})$ by \eqref{eq:mass}};
+\node[align=center] at (0.5,0.19) {\small good region\\ \small every target has $|t|\le c\,n^{1/8-2/5}$};
+\node at (0.085,0.19) {\footnotesize$O(n^{-2})$};
+\node at (0.915,0.19) {\footnotesize$O(n^{-2})$};
+\node[below] at (0,0) {\small$0$};
+\node[below] at (0.17,0) {\small$n^{-1/4}$};
+\node[below] at (0.83,0) {\small$1-n^{-1/4}$};
+\node[below] at (1,0) {\small$1$};
+\node[right] at (1.03,0) {\small$p$};
+\node[left] at (0,0.38) {\small$n^{-2/5}$};
+\node[left] at (0,1) {\small$1$};
+\node[above] at (0.08,1) {\small$\max(m(u),m(w))$};
+\end{tikzpicture}
+\caption{The split of the masses $p$ and directions $u,w$ used for the rate (not to scale). Above the horizontal line one direction has a large coordinate, which is very rare even after the factor $A^n$. In the side strips $p$ is close to $0$ or $1$, where $\e^{-\alpha\lambda S}$ is tiny. Only in the green region are the rows compared with Gaussian rows one by one.}
+\label{fig:region}
+\end{figure}
+
+\smallskip\noindent
+\emph{Products of row errors.}
+\leavevmode\phantomsection\label{d:calF}For fixed $p,u,w$ let $\mathcal F$ be the multilinear functional of
+the $2n$ row forms obtained by integrating the squared determinant
+in \eqref{eq:M}, including the prefactor $\pi^{2n-1}/((N!)^2pq)$
+in \eqref{eq:KR}. Indeed each product of two determinant monomials,
+one conjugated, uses just one entry of each augmented row moment
+matrix, with the constant coordinate included. Thus $\mathcal F$
+is linear separately on Hermitian matrices and nonnegative on
+tuples of positive semidefinite forms by decomposition into rank-one
+forms. Consequently a term using signed errors $D_l$ in some rows $l$
+and Gaussian forms $G_l=\gamma(t)L$ elsewhere is bounded in absolute
+value by the term with $D_l$ replaced by $H_l$ if $-H_l\le D_l\le H_l$.
+To see this, expand each $D_l$ as the difference of the two positive
+forms $(H_l\pm D_l)/2$, then add their contributions in absolute value.
+Here $L=\norm{y}^2+|b|^2$ and $a,t$ refer to the row in question.
+
+\leavevmode\phantomsection\label{d:Hl}Use majorants of the form
+\[
+ H_l=\gamma(t)\big[e_l L+C B_r(a,y)+C\delta |b|^2\big],
+ \qquad e_l\ge0,\quad r\in\{4,6\},\quad \delta\ge0 .
+\]
+\leavevmode\phantomsection\label{d:xvar}The sum of bounds for terms of degree $d$ in the errors is the
+coefficient of $x^d$ in $\mathcal F((G_l+xH_l)_l)$. Coefficientwise
+in positive semidefinite order the row polynomial is bounded above by
+\[
+ (1+x e_l)\gamma(t)\big[\norm{y}^2+x C B_r(a,y)
+                             +(1+x C\delta)|b|^2\big].
+\]
+The difference is positive semidefinite times $x^2$, so the bound
+passes coefficientwise to $\mathcal F$ by multilinearity.
+Diagonalize the compression of $\operatorname{diag}(|a_j|^r)$
+to $a^\perp$ in each block. Its eigenvalues $d_k(a)$ are nonnegative
+and sum to $A_r(a)-A_{r+2}(a)$. \leavevmode\phantomsection\label{d:gIJ}By Lemma~\ref{lem:det}, the resulting
+polynomial is the sum of the nonnegative Gaussian contributions
+$g_{IJ}$ for the deterministic choices $I,J$ times
+\begin{equation}\label{eq:prod}
+ \prod_l(1+x e_l)
+ \prod_{k\notin I}(1+x C d_k(u))
+ \prod_{k\notin J}(1+x C d_k(w))
+ (1+x C\delta)^{i+j+2}.
+\end{equation}
+Indeed the random column variances and the squared deterministic
+scale acquire just these factors. This identity for $x\ge0$ is
+polynomial. With $i=|I|$, $j=|J|$, put
+$W_c=\lambda\e^{-\lambda S}/(\pi(pq)^2)$. The same minor bound gives
+\begin{equation}\label{eq:gij}
+ 0\le g_{IJ}\le W_c\,\lambda^{i+j}\,
+       \frac{(N-i)!(N-j)!}{(N!)^2}.
+\end{equation}
+In particular summing the upper bound over choices of sizes $i,j$
+yields $W_c\lambda^{i+j}/(i!j!)$.
+
+Take $D_l=Q_a-G_l$. By \eqref{eq:precise} use $r=4$,
+$\delta=1/n$ and $e_l=C(A_6(a)+nA_8(a)+|t|^4)$, since
+$2\sqrt{A_8}|b|\norm{y}\le n A_8\norm{y}^2+|b|^2/n$.
+\leavevmode\phantomsection\label{d:Tij}For \eqref{eq:prod} the sum of the increments at $x=1$ is at most
+\[
+ T_{ij}=\sum_l e_l+C\big[A_4(u)+A_4(w)+(i+j+2)/n\big].
+\]
+It is uniformly bounded on the good region since $A_k\le m^{k-2}$
+for $k\ge2$ and $n e_l=o(1)$ there. Each degree-$d$ coefficient is at most
+$T_{ij}^d/d!$ by expansion of a power of the sum of increments.
+The sum of coefficients of degrees at least two is therefore bounded
+by $\exp(T_{ij})-1-T_{ij}=O(T_{ij}^2)$.
+
+For a uniform unit $a$, the simplex law gives
+\begin{equation}\label{eq:simplex}
+ \E A_{2h}=\frac{n\,h!(n-1)!}{(n+h-1)!},\qquad
+ \E A_{2h}^2\le n\E A_{4h}=O_h(n^{2-2h})
+\end{equation}
+for integers $h\ge1$, by the one-coordinate beta integral and
+Cauchy--Schwarz. The targets satisfy
+\[
+ \sum_l |t_l|^{2h}=\lambda^h\big[(q/p)^h A_{2h}(w)
+                                  +(p/q)^h A_{2h}(u)\big].
+\]
+Extending nonnegative bounds to all directions therefore gives
+$\E T_{ij}^2\le C_{c,R,M_f}(1+S^4+(i+j+2)^2)/n^2$. By \eqref{eq:gij}
+and summability of the factorial series with any fixed polynomial
+factor, terms of degree at least two cost $O_{c,R,M_f}(W_c(1+S^4)/n^2)$
+after averaging. This argument also bounds the sum starting at
+degree one by $O_{c,R,M_f}(W_c(1+S^2)/n)$, without cancellation.
+
+\smallskip\noindent
+\emph{Linear terms.}
+\leavevmode\phantomsection\label{d:Jzero}Reflecting both random blocks gives $-J_0 H J_0$, where
+$J_0=\operatorname{diag}(I_n,-I_n)$. The eigenvalues are negated
+and the marks are unchanged, so the origin intensities are identical.
+Apply the preceding bounds separately to each sign and average.
+Only in the linear term may we now use $Q_a^{\rm ev}-G_l$ in place
+of $D_l$. The error after retaining $\gamma(t)Z_a$ is bounded by
+\eqref{eq:even}. For this error use the same polynomial argument
+at degree one with $r=6$, $\delta=n^{-2}$ and
+\[
+ e_l=C\big[A_8(a)+|t|^2 A_6(a)+|t|^6+n^2 |t|^2 A_{10}(a)\big].
+\]
+Indeed $3|t|^2 B_4\le 2 B_6+|t|^6\norm{y}^2$ and
+$2|t|\sqrt{A_{10}}|b|\norm{y}\le n^2 |t|^2 A_{10}\norm{y}^2+|b|^2/n^2$.
+The expected sum of the $e_l$ is $O_{c,R,M_f}((1+S^3)/n^2)$ by
+\eqref{eq:simplex} and the target identities, since within each block
+$\sum |t|^2$ is constant at fixed $p$. Also $\E A_6=O(n^{-2})$.
+Thus this linear error costs $O_{c,R,M_f}(W_c(1+S^3)/n^2)$.
+
+For the retained term diagonalize the compression for $r=4$.
+In $\sum_{I,J}g_{IJ}$, the linear response to $\gamma(t)Z_a$
+in all rows is the sum of $g_{IJ}$ multiplied by
+\leavevmode\phantomsection\label{d:ha}\begin{equation}\label{eq:response}
+ \frac{\kappa}{6}\left[
+ h(u)+h(w)-3\sum_{k\in I}d_k(u)-3\sum_{k\in J}d_k(w)
+ \right],\qquad
+ h(a)=3(A_4-A_6)-n A_6 .
+\end{equation}
+Indeed the scalar part $-A_6 L$ occurs in each of the $n$ rows
+of its block, and the $3B_4$ part occurs once per random column,
+as in the degree-one coefficient of \eqref{eq:prod}.
+For fixed $i,j$ the average of $\sum_{k\in I}d_k(u)$ over the sets
+is $i(A_4(u)-A_6(u))/N$ for $n\ge2$. Applying \eqref{eq:gij}
+before this average and using \eqref{eq:simplex} bounds both
+selected-column sums together by $O_{c,R,M_f}(W_c/n^2)$ after summation
+and integration over directions.
+
+Finally $\sum_{I,J}g_{IJ}$ is the full Gaussian integrand. It is
+invariant under simultaneous unitary rotation of $u,w$ by Gaussian
+invariance and scalar coupling. Its average over either direction
+is thus independent of the other. For this step we may restore all
+directions, since $|h|\le n+3$, $\sum g_{IJ}\le W_c\e^{2\lambda}$,
+and the discarded directional probability is smaller than every
+inverse power of $n$ by the sphere tail. Now
+\[
+ \E h(a)=\frac6{n+1}-\frac{6(n+3)}{(n+1)(n+2)}
+        =-\frac6{(n+1)(n+2)} .
+\]
+Figure~\ref{fig:cancel} plots the two parts of $n\,\E h(a)$ and their sum.
+\begin{figure}[!htbp]
+\centering
+\begin{tikzpicture}[x=0.25cm,y=0.36cm]
+\draw[->] (0,-6.8) -- (42,-6.8) node[right] {\small$n$};
+\draw[->] (0,-6.8) -- (0,7) node[above] {\small value};
+\foreach \xv in {2,10,20,30,40}
+  \draw (\xv,-6.8) -- ++(0,-2pt) node[below] {\small$\xv$};
+\foreach \yv in {-6,-3,0,3,6}
+  \draw (0,\yv) -- ++(-2pt,0) node[left] {\small$\yv$};
+\draw[gray!60] (0,0) -- (40,0);
+\draw[gray, dashed] (0,6) -- (40,6);
+\draw[gray, dashed] (0,-6) -- (40,-6);
+\draw[blue!75!black, thick] plot[smooth, tension=0.5] coordinates {(2,1.0) (3,1.8) (4,2.4) (5,2.857) (6,3.214) (8,3.733) (10,4.091) (15,4.632) (20,4.935) (30,5.262) (40,5.436)};
+\draw[red!75!black, thick, dashed] plot[smooth, tension=0.5] coordinates {(2,-2.0) (3,-2.7) (4,-3.2) (5,-3.571) (6,-3.857) (8,-4.267) (10,-4.545) (15,-4.963) (20,-5.195) (30,-5.444) (40,-5.575)};
+\draw[black, very thick] plot[smooth, tension=0.5] coordinates {(2,-1.0) (3,-0.9) (4,-0.8) (5,-0.714) (6,-0.643) (8,-0.533) (10,-0.455) (15,-0.331) (20,-0.260) (30,-0.181) (40,-0.139)};
+\node[anchor=west] at (40.5,5.3) {\small$3n\,\E(A_4-A_6)$};
+\node[anchor=west] at (40.5,-0.2) {\small$n\,\E h(a)$, the sum};
+\node[anchor=west] at (40.5,-5.4) {\small$-n^2\,\E A_6$};
+\end{tikzpicture}
+\caption{The two parts of $n\,\E h(a)$, from the exact simplex moments. The part $3n\,\E(A_4-A_6)$, from $B_4$ in the random columns, tends to $6$; the part $-n^2\,\E A_6$, from the scalar term in every row, tends to $-6$. Each part alone would give an error of order $1/n$. Their sum is $-6n/((n+1)(n+2))$, which tends to $0$, so that $\E h(a)$ is of order $n^{-2}$.}
+\label{fig:cancel}
+\end{figure}
+The last linear terms therefore cost $O_{c,R,M_f}(W_c/n^2)$ as well.
+All bounds are integrable in $p$ since $S=1/(pq)-2$ and $c>0$.
+This proves the proposition.
+\end{proof}
+
+\section{Evaluation of the Gaussian intensity}\label{sec:gaussian}
+We compute the finite-dimensional integral to identify the limit.
+For $F_G$ factor out $\pi^{-2n}\e^{-\lambda S}$.
+The projected random columns in \eqref{eq:M} are independent standard
+Gaussian columns on their respective blocks. Use the expansion of
+Lemma~\ref{lem:det} with $D=1$. For fixed $i,j$ average uniformly
+over the sets $I,J$ of those sizes, and then over $u,w$. The deterministic
+columns other than the last two are $cU_I$ in the bottom block and
+$cW_J$ in the top block. Factor out $\lambda^{i+j}$ from their squared
+volume. \leavevmode\phantomsection\label{d:RT}Let
+\[
+ R_I=I_n-U_I U_I^*,\qquad T_J=I_n-W_J W_J^* .
+\]
+To form the remaining minors one needs $i+1$ deterministic top rows
+and $j+1$ deterministic bottom rows. Thus $1+i-j$ of the two final
+columns must supply top components. Orthogonally projecting off
+the selected columns in each block preserves the minors in the
+exterior product with those columns. More explicitly, unitary row
+changes in each block preserve the sum of squared minors with the
+prescribed row counts by Cauchy--Binet. Rotate the selected frames
+to coordinate vectors and delete the forced rows and columns.
+Figure~\ref{fig:cases} shows the three patterns that survive.
+
+\begin{figure}[!htbp]
+\centering
+\begin{tikzpicture}
+\fill[gray!45] (0,1.5) rectangle (0.75,3);
+\fill[gray!45] (0.75,0) rectangle (1.5,1.5);
+\fill[orange!65] (1.5,1.5) rectangle (2.25,3);
+\fill[orange!65] (2.25,0) rectangle (3,1.5);
+\draw (0,0) rectangle (3,3);
+\draw (0,1.5) -- (3,1.5);
+\foreach \xv in {0.75,1.5,2.25} \draw (\xv,0) -- (\xv,3);
+\node at (0.375,0.75) {$0$};
+\node at (1.125,2.25) {$0$};
+\node[above] at (0.375,3) {\footnotesize$cW_J$};
+\node[above] at (1.125,3) {\footnotesize$cU_I$};
+\node[above] at (2.25,3) {\footnotesize last two};
+\node[left] at (0,2.25) {\footnotesize$i{+}1$};
+\node[left] at (0,0.75) {\footnotesize$j{+}1$};
+\node[anchor=north, align=center, text width=3.6cm] at (1.5,-0.15) {\footnotesize$i=j$ (here $1,1$): one gives its top, the other its bottom, in either order};
+\begin{scope}[xshift=4.8cm]
+\fill[gray!45] (0,1.5) rectangle (0.75,3.75);
+\fill[gray!45] (0.75,0) rectangle (2.25,1.5);
+\fill[orange!65] (2.25,1.5) rectangle (3.75,3.75);
+\draw (0,0) rectangle (3.75,3.75);
+\draw (0,1.5) -- (3.75,1.5);
+\foreach \xv in {0.75,2.25,3.0} \draw (\xv,0) -- (\xv,3.75);
+\node at (0.375,0.75) {$0$};
+\node at (1.5,2.625) {$0$};
+\node[above] at (0.375,3.75) {\footnotesize$cW_J$};
+\node[above] at (1.5,3.75) {\footnotesize$cU_I$};
+\node[above] at (3.0,3.75) {\footnotesize last two};
+\node[left] at (0,2.625) {\footnotesize$i{+}1$};
+\node[left] at (0,0.75) {\footnotesize$j{+}1$};
+\node[anchor=north, align=center, text width=3.6cm] at (1.875,-0.15) {\footnotesize$i=j+1$ (here $2,1$): both give their tops};
+\end{scope}
+\begin{scope}[xshift=9.9cm]
+\fill[gray!45] (0,2.25) rectangle (1.5,3.75);
+\fill[gray!45] (1.5,0) rectangle (2.25,2.25);
+\fill[orange!65] (2.25,0) rectangle (3.75,2.25);
+\draw (0,0) rectangle (3.75,3.75);
+\draw (0,2.25) -- (3.75,2.25);
+\foreach \xv in {1.5,2.25,3.0} \draw (\xv,0) -- (\xv,3.75);
+\node at (0.75,1.125) {$0$};
+\node at (1.875,3.0) {$0$};
+\node[above] at (0.75,3.75) {\footnotesize$cW_J$};
+\node[above] at (1.875,3.75) {\footnotesize$cU_I$};
+\node[above] at (3.0,3.75) {\footnotesize last two};
+\node[left] at (0,3.0) {\footnotesize$i{+}1$};
+\node[left] at (0,1.125) {\footnotesize$j{+}1$};
+\node[anchor=north, align=center, text width=3.6cm] at (1.875,-0.15) {\footnotesize$j=i+1$ (here $1,2$): both give their bottoms};
+\end{scope}
+\end{tikzpicture}
+\caption{The rows left for the deterministic columns: $i+1$ on top and $j+1$ below. The columns of $cW_J$ live on top and those of $cU_I$ below, so the last two columns must fill exactly what is missing (orange). That is possible only when $i-j$ is $0$, $1$ or $-1$; every other choice gives zero.}
+\label{fig:cases}
+\end{figure}
+
+If $i=j$, one top and one bottom component remain. The sum of squared
+minors after the factor above is the squared tensor norm
+\begin{align*}
+ &\lambda\left\|\sqrt{q/p}\,w\otimes R_I w
+       +\sqrt{p/q}\,T_Ju\otimes u\right\|^2\\
+ &\qquad=\lambda\left(\frac qp\norm{R_I w}^2+
+ \frac pq\norm{T_J u}^2+2\Re((w^*u)^2)\right).
+\end{align*}
+Here $R_Iu=u$ and $T_Jw=w$ fix the cross term, and the minus sign
+in the top part of the penultimate column cancels the sign from
+exchanging columns. If $i=j+1$, both components are top and the
+squared area is $\lambda(\norm{T_J u}^2-|u^*w|^2)$.
+If $j=i+1$, it is $\lambda(\norm{R_I w}^2-|u^*w|^2)$.
+All other choices give zero.
+
+Take frames depending only on their own directions. By isotropy the
+expectations of $\norm{R_I w}^2,\norm{T_J u}^2,|u^*w|^2$ are
+$1-i/n,1-j/n,1/n$, respectively. Independence and phase invariance
+give $\E (w^*u)^2=0$. Combining multiplicities and
+factorials with \eqref{eq:KR} gives
+\begin{align}
+ \frac{\mu_n^G(0,dp)}{dp}
+ &=\frac{\lambda\e^{-\lambda S}}{\pi pq}
+ \left[\sum_{k=0}^{N}\frac{\lambda^{2k}}{(k!)^2}
+ \left(1-\frac{k}{n}\right)S
+ \right. \notag\\[-2pt]
+ &\hspace{18mm}\left.{}+
+ 2\sum_{k=0}^{N-1}
+ \frac{\lambda^{2k+1}}{k!(k+1)!}\left(1-\frac{k+1}{n}\right)\right].
+ \label{eq:finite}
+\end{align}
+The empty sum is zero. \leavevmode\phantomsection\label{d:plus}Extend the sums to infinity using the positive
+parts of the linear weights. Replacing $(1-l/n)_+$ by $1-l/n$
+costs at most $l^2/n^2$ for $l=k$ or $k+1$. The factorial series
+with these quadratic factors converge. In the coefficients of $1/n$,
+\[
+ \sum_{k\ge0}\frac{k\lambda^{2k}}{(k!)^2}=\lambda I_1(2\lambda),
+ \qquad
+ \sum_{k\ge0}\frac{(k+1)\lambda^{2k+1}}{k!(k+1)!}=\lambda I_0(2\lambda).
+\]
+Thus the Gaussian density is $m_*P_c-R_c/n$ with error at most
+$C_c\e^{-\lambda S}(1+S)/(n^2pq)$, integrable with mass $O_c(n^{-2})$.
+Proposition~\ref{prop:replacement} gives the same expansion in
+variation norm for the entry law in Theorem~\ref{th:main}.
+Figure~\ref{fig:finite} plots the finite formula for $c=1$.
+
+\begin{figure}[!htbp]
+\centering
+\begin{tikzpicture}[x=6cm,y=3cm]
+\begin{scope}
+\draw[->] (0,0) -- (1.06,0) node[right] {\small$p$};
+\draw[->] (0,0) -- (0,1.5);
+\node[above] at (0.3,1.45) {\small$\mu_n^G(0,dp)/dp$};
+\foreach \xv/\lab in {0/0, 0.5/{1/2}, 1/1} \draw (\xv,0) -- ++(0,-2pt) node[below] {\footnotesize$\lab$};
+\foreach \yv in {0.5,1} \draw (0,\yv) -- ++(-2pt,0) node[left] {\footnotesize$\yv$};
+\draw[black, very thick] plot[smooth, tension=0.5] coordinates {(0,0) (0.10,0.009) (0.15,0.119) (0.20,0.365) (0.25,0.653) (0.30,0.908) (0.35,1.102) (0.40,1.234) (0.45,1.310) (0.50,1.334) (0.55,1.310) (0.60,1.234) (0.65,1.102) (0.70,0.908) (0.75,0.653) (0.80,0.365) (0.85,0.119) (0.90,0.009) (1,0)};
+\draw[red!75!black, thick] plot[smooth, tension=0.5] coordinates {(0,0) (0.10,0.008) (0.15,0.107) (0.20,0.325) (0.25,0.578) (0.30,0.800) (0.35,0.968) (0.40,1.082) (0.45,1.146) (0.50,1.167) (0.55,1.146) (0.60,1.082) (0.65,0.968) (0.70,0.800) (0.75,0.578) (0.80,0.325) (0.85,0.107) (0.90,0.008) (1,0)};
+\draw[blue!75!black, thick, dashed] plot[smooth, tension=0.5] coordinates {(0,0) (0.10,0.008) (0.15,0.094) (0.20,0.285) (0.25,0.504) (0.30,0.693) (0.35,0.835) (0.40,0.930) (0.45,0.983) (0.50,1.000) (0.55,0.983) (0.60,0.930) (0.65,0.835) (0.70,0.693) (0.75,0.504) (0.80,0.285) (0.85,0.094) (0.90,0.008) (1,0)};
+\draw[green!45!black, very thick, densely dotted] plot[smooth, tension=0.5] coordinates {(0,0) (0.10,0.006) (0.15,0.071) (0.20,0.209) (0.25,0.363) (0.30,0.492) (0.35,0.586) (0.40,0.646) (0.45,0.679) (0.50,0.689) (0.55,0.679) (0.60,0.646) (0.65,0.586) (0.70,0.492) (0.75,0.363) (0.80,0.209) (0.85,0.071) (0.90,0.006) (1,0)};
+\draw[orange!85!black, thick, dash dot] plot[smooth, tension=0.5] coordinates {(0,0) (0.10,0.004) (0.15,0.042) (0.20,0.121) (0.25,0.202) (0.30,0.264) (0.35,0.305) (0.40,0.329) (0.45,0.341) (0.50,0.345) (0.55,0.341) (0.60,0.329) (0.65,0.305) (0.70,0.264) (0.75,0.202) (0.80,0.121) (0.85,0.042) (0.90,0.004) (1,0)};
+\draw[black, very thick] (0,-0.27) -- (0.07,-0.27) node[right] {\footnotesize limit};
+\draw[red!75!black, thick] (0.36,-0.27) -- (0.43,-0.27) node[right, black] {\footnotesize$n=8$};
+\draw[blue!75!black, thick, dashed] (0.72,-0.27) -- (0.79,-0.27) node[right, black] {\footnotesize$n=4$};
+\draw[green!45!black, very thick, densely dotted] (0,-0.43) -- (0.07,-0.43) node[right, black] {\footnotesize$n=2$};
+\draw[orange!85!black, thick, dash dot] (0.36,-0.43) -- (0.43,-0.43) node[right, black] {\footnotesize$n=1$};
+\end{scope}
+\begin{scope}[xshift=8cm]
+\draw[->] (0,0) -- (1.06,0) node[right] {\small$p$};
+\draw[->] (0,0) -- (0,1.5);
+\node[above] at (0.5,1.45) {\small$n\,[m_*P_c(p)-\mu_n^G(0,dp)/dp]$};
+\foreach \xv/\lab in {0/0, 0.5/{1/2}, 1/1} \draw (\xv,0) -- ++(0,-2pt) node[below] {\footnotesize$\lab$};
+\foreach \yv in {0.5,1} \draw (0,\yv) -- ++(-2pt,0) node[left] {\footnotesize$\yv$};
+\draw[black, very thick] plot[smooth, tension=0.5] coordinates {(0,0) (0.10,0.007) (0.15,0.100) (0.20,0.321) (0.25,0.597) (0.30,0.857) (0.35,1.067) (0.40,1.216) (0.45,1.305) (0.50,1.334) (0.55,1.305) (0.60,1.216) (0.65,1.067) (0.70,0.857) (0.75,0.597) (0.80,0.321) (0.85,0.100) (0.90,0.007) (1,0)};
+\draw[green!45!black, very thick, densely dotted] plot[smooth, tension=0.5] coordinates {(0,0) (0.10,0.007) (0.15,0.097) (0.20,0.312) (0.25,0.579) (0.30,0.830) (0.35,1.032) (0.40,1.176) (0.45,1.261) (0.50,1.289) (0.55,1.261) (0.60,1.176) (0.65,1.032) (0.70,0.830) (0.75,0.579) (0.80,0.312) (0.85,0.097) (0.90,0.007) (1,0)};
+\draw[orange!85!black, thick, dash dot] plot[smooth, tension=0.5] coordinates {(0,0) (0.10,0.006) (0.15,0.077) (0.20,0.245) (0.25,0.451) (0.30,0.643) (0.35,0.796) (0.40,0.905) (0.45,0.969) (0.50,0.989) (0.55,0.969) (0.60,0.905) (0.65,0.796) (0.70,0.643) (0.75,0.451) (0.80,0.245) (0.85,0.077) (0.90,0.006) (1,0)};
+\draw[black, very thick] (0,-0.27) -- (0.07,-0.27) node[right] {\footnotesize$R_c$};
+\draw[green!45!black, very thick, densely dotted] (0.36,-0.27) -- (0.43,-0.27) node[right, black] {\footnotesize$n=2$};
+\draw[orange!85!black, thick, dash dot] (0.72,-0.27) -- (0.79,-0.27) node[right, black] {\footnotesize$n=1$};
+\end{scope}
+\end{tikzpicture}
+\caption{The Gaussian intensity of \eqref{eq:finite} at $c=1$. Left: it rises to the limit $m_*P_c$ from below. Right: the gap multiplied by $n$ is already close to $R_c$ at $n=2$; for $n=4$ and $n=8$ it could not be told apart from $R_c$ at this scale. By Proposition~\ref{prop:replacement} the entry laws of Theorem~\ref{th:main} differ from these Gaussian intensities only by $O(n^{-2})$ in total variation.}
+\label{fig:finite}
+\end{figure}
+
+\leavevmode\phantomsection\label{d:logs}For normalization use $s=\log(p/q)$, so $ds=dp/(pq)$ and
+$S=2\cosh s$. Expanding the two exponentials in
+$\exp(\lambda\e^{i\theta}+\lambda\e^{-i\theta})$ in absolutely
+convergent series gives the cosine coefficients
+$I_k(2\lambda)=\int_{-\pi}^{\pi}\e^{2\lambda\cos\theta}
+\cos(k\theta)\,d\theta/(2\pi)$. Hence
+\[
+ \int_0^1 P_c(p)\,dp
+ =\frac{\lambda}{2\pi}\int_{\R}\int_{-\pi}^{\pi}
+ (\cosh s+\cos\theta)
+ \e^{-2\lambda(\cosh s-\cos\theta)}\,d\theta\,ds .
+\]
+Under $\zeta=2\sinh((s+i\theta)/2)$ the squared modulus is
+$2(\cosh s-\cos\theta)$ and the real Jacobian is
+$(\cosh s+\cos\theta)/2$. This map covers the plane once up to a
+null set. Indeed $h=\exp((s+i\theta)/2)$ parametrizes the open right
+half-plane once. For $\zeta=h-1/h$ the two roots are $h,-1/h$,
+of opposite real parts unless imaginary, with imaginary roots possible
+only on the imaginary axis. The integral is therefore
+$\lambda\pi^{-1}\int_{\C}\e^{-\lambda|\zeta|^2}\,d^2\zeta=1$.
+Consequently the mean intensity is $m_*-r_c/n+O(n^{-2})$ and is at
+least $m_*/2$ for large $n$. Expanding its reciprocal gives the second
+formula of Theorem~\ref{th:main}. The integrals for $I_0,I_1$ show
+$I_0(2\lambda)>I_1(2\lambda)>0$ by integrating $1-\cos\theta$
+against the positive weight and using the series for positivity.
+Thus the two affine functions of $S$ in $R_c$ and $P_c$ are not
+proportional. In particular $r_cP_c-R_c$ has positive variation norm,
+as does $R_c$. This proves the theorem and sharpness of both rates.
+
+\section{An example without a uniform density bound}\label{sec:array}
+At the single point $z=0$, a common support bound and the four matched
+moments do not suffice when the law may change with $n$.
+\begin{proposition}\label{prop:array}
+For each fixed $c>0$ there are smooth compactly supported entry
+densities depending on $n$, with a common compact support bound and
+the same four-moment conditions, such that the mark laws at zero
+converge weakly to $\delta_{1/2}$.
+\end{proposition}
+Figure~\ref{fig:array} shows the mechanism.
+
+\begin{figure}[!htbp]
+\centering
+\begin{tikzpicture}
+\fill[blue!18] plot[smooth] coordinates {(0.3,0.02) (1.0,0.15) (1.8,0.7) (2.6,1.0) (3.4,0.7) (4.2,0.15) (4.9,0.02)} -- (4.9,0) -- (0.3,0) -- cycle;
+\draw[blue!75!black, thick] plot[smooth] coordinates {(0.3,0.02) (1.0,0.15) (1.8,0.7) (2.6,1.0) (3.4,0.7) (4.2,0.15) (4.9,0.02)};
+\fill[orange!75] (3.1,0.82) -- (3.2,3.3) -- (3.3,0.74) -- cycle;
+\draw[orange!70!black] (3.1,0.82) -- (3.2,3.3) -- (3.3,0.74);
+\draw[->] (0,0) -- (5.4,0) node[below] {\small$\Re$};
+\draw (2.6,0) -- (2.6,-0.08) node[below] {\small$0$};
+\draw (3.2,0) -- (3.2,-0.08) node[below] {\small$c/n$};
+\node[anchor=west, align=left] at (3.4,2.9) {\footnotesize mass $\omega$,\\ \footnotesize height of\\ \footnotesize order $\omega\tau^{-2}$};
+\node[align=center] at (1.0,1.45) {\footnotesize bounded\\ \footnotesize background};
+\node at (2.6,-0.9) {\small (a) density of one entry};
+\begin{scope}[xshift=7cm]
+\draw[->] (0.2,1) -- (7.2,1);
+\fill (1.2,1) circle (3pt);
+\fill[orange!85!black] (3.0,1) circle (4pt);
+\fill (4.8,1) circle (3pt);
+\fill (6.6,1) circle (3pt);
+\node[below=4pt] at (1.2,1) {\small$-c$};
+\node[below=4pt] at (3.0,1) {\small$0$};
+\node[below=4pt] at (4.8,1) {\small$c$};
+\node[below=4pt] at (6.6,1) {\small$2c$};
+\node[above=4pt] at (1.2,1) {\footnotesize$n-1$ times};
+\node[above=4pt] at (4.8,1) {\footnotesize$n-1$ times};
+\node[above=4pt] at (6.6,1) {\footnotesize once};
+\draw (3.0,1.2) -- (3.0,1.85);
+\node[above, align=center] at (3.0,1.85) {\footnotesize once, $v_*=(e,-e)/\sqrt2$\\ \footnotesize$p=1/2$};
+\node at (3.6,-0.9) {\small (b) spectrum of $B_*$};
+\end{scope}
+\end{tikzpicture}
+\caption{Why four moments and a support bound are not enough at the single point $0$. (a) Each entry has a narrow spike at $c/n$ on top of a background chosen to restore the moments (schematic). (b) If all $2n^2$ entries take the spike, the matrix is close to $B_*$, which has a simple eigenvalue at $0$ with mass exactly $1/2$ in each block. As $\tau\to0$ this one very unlikely pattern dominates the density at the origin.}
+\label{fig:array}
+\end{figure}
+\begin{proof}
+\leavevmode\phantomsection\label{d:eta}Let $\eta$ have a smooth compactly supported planar density positive
+near zero. For $0<\tau$ small define an entry as $b+\tau\eta$ with
+independent center $b$ given by
+\[
+ b=\begin{cases}
+ c/n & \text{with probability }\omega,\\
+ \text{a draw from a density }f_{n,\tau}&
+       \text{with probability }1-\omega .
+ \end{cases}
+\]
+All choices are independent across entries of the two blocks. We
+choose $\omega>0$ fixed and small, and the background densities
+$f_{n,\tau}$ uniformly bounded and supported in a common disk.
+
+\leavevmode\phantomsection\label{d:mvec}To ensure exact moments, let $\mathbf m$ denote the
+vector of Gaussian real monomial moments through degree four, including
+mass. A neighborhood of $\mathbf m$ in the mass-one hyperplane is
+realized by uniformly bounded smooth densities supported in a common
+disk. Indeed, start with $\gamma$ times a smooth cutoff equal to one
+on a large disk. For the vector $V$ of the monomials, add a correction
+$\chi V^\top d$, where $\chi$ is a nonnegative smooth bump supported
+in the unit disk and positive on an open set. Here $d$ is a real coefficient vector and integration is with
+respect to planar Lebesgue measure. The matrix $\int \chi V V^\top$ is positive definite since a nonzero polynomial
+cannot vanish on an open set. Its inverse maps each desired moment
+correction to $d$. For sufficiently large cutoff radius and then a
+sufficiently small neighborhood, the correction is uniformly smaller
+in modulus than the minimum of $\gamma$ on the unit disk. This gives
+nonnegativity and the prescribed mass. \leavevmode\phantomsection\label{d:Ltau}Addition of $\tau\eta$ acts
+on moment vectors by a triangular matrix $L_\tau$ with unit diagonal
+and $L_\tau\to I$ by the binomial formula. The desired background
+vector is
+\[
+ \frac{L_\tau^{-1}\mathbf m-\omega V(c/n,0)}{1-\omega}.
+\]
+It belongs to the neighborhood for all $n$ by boundedness of $c/n$,
+first choosing $0<\omega<1$ small and then $\tau$ small. The resulting
+entry has a smooth compactly supported density by convolution. Its
+height at $c/n$ is at least $\omega\tau^{-2}$ times the density of
+$\eta$ at zero, so these laws have no common density bound as
+$\tau\downarrow0$.
+
+\leavevmode\phantomsection\label{d:BY}Fix $n$ and let $\tau\downarrow0$. Denote the coupled matrix of centers
+by $B$, and the block diagonal noise matrix by $Y$, so the random
+matrix is $B+\tau Y$. \leavevmode\phantomsection\label{d:Bstar}On the event that all centers use the atom,
+of probability $\omega^{2n^2}$, the center matrix $B_*$ has both
+diagonal blocks $c\,ee^*$ with $e=n^{-1/2}(1,\ldots,1)^\top$.
+Its zero eigenvalue is simple, with normalized eigenvector
+$v_*=(e,-e)/\sqrt2$. The other eigenvalues are $2c$ and, on the
+complementary block directions, $\pm c$. In every other pattern of
+center choices the determinant of $B$ is a nonzero polynomial in the
+background coordinates. Indeed, setting all free entries to $c/n$
+gives $B_*$, and varying any one of them gives a nonzero derivative
+of the determinant. Its adjugate is a nonzero multiple of $v_*v_*^*$,
+whose entries are all nonzero.
+
+\leavevmode\phantomsection\label{d:FY}To compare densities, let $F_Y$ be the joint density of the noise
+entries on the block diagonal space. Write $Y=Z+rI_{2n}$ where
+$r=Y_{11}$ and $Z_{11}=0$, with real Jacobian one in the remaining
+entries and $r\in\C$. For fixed centers, denote by $\zeta_j$ and
+$p_j'$ the eigenvalues and marks of $B+\tau Z$. A scalar shift
+preserves the marks. Hence, against a continuous test $\psi$, the
+origin intensity conditional on $B$, multiplied by $\tau^2$, equals
+\begin{equation}\label{eq:shift}
+ \int \sum_{j=1}^{2n}\psi(p_j')
+ F_Y\big(Z-(\zeta_j/\tau)I_{2n}\big)\,dZ .
+\end{equation}
+Here $dZ$ is Lebesgue measure on the remaining complex entries.
+Simplicity holds for almost every $Z$, since the discriminant of
+$B+\tau Y$, as a polynomial in the block diagonal matrix $Y$, is nonzero
+(the diagonal blocks can be chosen as in the proof of
+Lemma~\ref{lem:KR}) and invariant under scalar
+shifts of $Y$. Integrating over $r$ gives \eqref{eq:shift} and a continuous
+version in the spectral variable by translation of the density.
+The integrand is bounded for fixed $n$ and vanishes outside a common
+compact set of $Z$, the projection of the noise support.
+
+In any pattern involving background entries, for almost every fixed
+choice of their values $B$ is nonsingular. All summands then vanish
+for sufficiently small $\tau$ at each fixed $Z$. The uniform bounds
+on the background densities and their supports permit dominated
+convergence in those entries and $Z$ even though the densities vary.
+The scaled contribution tends to zero.
+
+For $B_*$ only the simple branch from zero contributes in the limit.
+Its mark tends to $1/2$, and $\zeta_j/\tau\to v_*^*Zv_*$, by
+differentiating the simple eigenpair at the Hermitian matrix $B_*$.
+Thus the unconditional scaled intensity tends against $\psi$ to
+\[
+ \omega^{2n^2}\psi(1/2)
+ \int F_Y\big(Z-(v_*^*Zv_*)I_{2n}\big)\,dZ .
+\]
+The integral is finite and strictly positive by compact projection
+and positivity near zero. Taking the ratio with $\psi=1$ gives
+concentration at $1/2$ for each fixed $n$ as $\tau\downarrow0$.
+\leavevmode\phantomsection\label{d:taun}Choose $0<\tau_n<1/n$ small enough that the mean density is positive
+and the normalized expectation of $(p-1/2)^2$ is less than $1/n$.
+This diagonal choice proves the proposition. The limiting point mass
+differs from the absolutely continuous law in Theorem~\ref{th:main}.
+\end{proof}
+
+\begin{remark}\label{rem:scope}
+Proposition~\ref{prop:array} is not a counterexample to Remark~1.6 of
+\cite{DF}. It concerns laws that change with $n$ and the density at the single
+point $z=0$, and so excludes only a pointwise reading of the conjecture for
+such laws. For a discrete entry law the expected eigenvalue measure is atomic
+and has no density at a point, so a universality statement of this kind is
+naturally read through windows of fixed size, as in \cite{TV}. In the example
+the concentration comes from the event that all $2n^2$ centers use the atom,
+of probability $\omega^{2n^2}$. Since there are $2n$ eigenvalues, this event
+adds at most $2n\,\omega^{2n^2}$ to the expected number of eigenvalues in any
+window, which tends to zero super-exponentially in $n$. It dominates the
+density at the origin only because, on this event, one eigenvalue lies within
+$O(n\tau_n)$ of $0$, and $\tau_n$ is chosen by a limit at fixed $n$, with no
+rate. The proposition does not determine the window averages for these laws.
+\end{remark}
+
+\section{Open problems}\label{sec:open}
+In each of the following, $X_1,X_2,c,P_c$ and the four matched moments are as
+in Theorem~\ref{th:main} unless the problem changes them.
+
+\paragraph{1. Other points of the bulk.}
+Remark~1.6 of \cite{DF} expects the same formulas at every $z$ with
+$\lim|z|/\sqrt n<1$. Prove that $\mu_n(z,dp)\to(2/\pi)P_c(p)\,dp$ there.
+The proof stops at $z=0$ for three reasons. Each target in \eqref{eq:slice} is
+a multiple of the other block direction, while at $z\ne0$ it acquires $zu$ or
+$zw$ and the random columns of \eqref{eq:M} acquire $-zU$ or $-zW$; the finite
+Gaussian sum of Section~\ref{sec:gaussian} is computed only at $z=0$. The
+reflection $(X_1,X_2)\mapsto(-X_1,-X_2)$ carries $z$ to $-z$, so at $z\ne0$ it
+no longer cancels the odd part of the row error, which the rate $n^{-2}$ uses.
+Finally, when $|z|$ is of order $\sqrt n$ the targets are typically of order
+one in each row and their squared norms add to order $n$. The dominating
+function of Lemma~\ref{lem:envelope} has a Gaussian rate $\alpha<1$, and its
+loss against the true rate is then exponential in $n$.
+
+\paragraph{2. Windows and discrete entries.}
+\leavevmode\phantomsection\label{d:window}Let the entry law be fixed and finitely supported, choose any
+unit eigenvector at a repeated eigenvalue, and count eigenvalues with
+multiplicity. Is it true that
+\[
+ \E\sum_{j:\,z_j\in\mathcal O}\psi(p_j)\longrightarrow
+ \frac2\pi\,|\mathcal O|\int_0^1\psi(p)P_c(p)\,dp
+\]
+for every bounded open set $\mathcal O\subset\C$ of area $|\mathcal O|$ whose
+boundary has area zero, and every continuous $\psi$ on $[0,1]$? The proof
+stops at its first step. Lemma~\ref{lem:KR} writes the intensity at a point
+through row densities on affine slices, and a discrete law has none;
+Lemma~\ref{lem:row} uses the density bound $M_f$ both for a large coordinate
+and in the Fourier estimate. Proposition~\ref{prop:array} shows that moments
+and support alone do not control the point $z=0$ along laws changing with
+$n$, but it gives no information about windows.
+
+\paragraph{3. Unbounded support.}
+Does Theorem~\ref{th:main} hold for a fixed smooth density with Gaussian or
+exponential tails? Compact support enters in four main places: the
+sub-Gaussian tail of a row sum; the bound on $|\phi_\xi|$ away from zero,
+which uses that every one-dimensional projection of $\xi$ has a bounded
+density; the case $m(a)>1/10$ of \eqref{eq:rough}, where the other summands of
+$Xa$ have modulus at least $|t|-R$; and the continuity in Lemma~\ref{lem:KR},
+where the targets on the slices are bounded by an operator norm. A tail
+assumption can be expected to replace the first use after changing the form of
+the estimates. The other three need control of the density itself at large
+arguments, which we have not formulated.
+
+\paragraph{4. Unmatched fourth moments.}
+Assume only $\E\xi=0$, $\E\xi^2=0$ and $\E|\xi|^2=1$, with the same density
+and support hypotheses. Is the limit still $(2/\pi)P_c$? For the bulk
+correlation functions of the eigenvalues of a single matrix with iid complex
+entries, Maltsev and Osman removed the matching condition \cite{MO}, by
+treating matrices with a small Gaussian component and then applying the
+four-moment theorem. The argument here compares the entry law directly with
+the Gaussian law. Even if the third moments still match, without fourth-moment
+matching the leading error in a row is of order $\sum_j|a_j|^4$, about $1/n$
+for a typical direction, and there are $2n$ rows. The sum $T_{ij}$ of the
+increments in the proof of Proposition~\ref{prop:replacement} is then of order
+one, so the bound $\exp(T_{ij})-1-T_{ij}$ on the terms of degree at least two
+no longer tends to zero, and the estimate $\E A(a)^n=1+o(1)$ of
+Lemma~\ref{lem:envelope} no longer follows. One would have to follow
+cancellations to all orders, not only the first.
+
+\paragraph{5. General coupling blocks.}
+\leavevmode\phantomsection\label{d:genC}The last part of Remark~1.6 of \cite{DF} replaces $c$ by
+$n^{-1/2}\|\hat C\|_{HS}$ for a general coupling block $\hat C$. For which
+blocks $\hat C$, with $n^{-1/2}\|\hat C\|_{HS}=c$, do the formulas persist?
+Finding the right conditions is part of the problem. The proof uses a scalar
+block in three places. The targets in \eqref{eq:slice} are multiples of the
+unit vectors $u,w$, whose coordinates are typically small; for a general block
+they depend on the position of $u,w$ relative to its singular vectors. The
+Gram bound of Lemma~\ref{lem:det} uses that every column of $cU$ and $cW$ has
+norm $c$. And both Section~\ref{sec:gaussian} and the last step of
+Proposition~\ref{prop:replacement} use invariance under a common unitary
+rotation of $u$ and $w$, which rests on the coupling being scalar.
+
+\section*{Code and data availability}
+\par\begingroup\raggedright The source of this paper is at \url{https://github.com/yspennstate/eigenvector-block-mass-fourth-moment}. No program or data set is used in the proofs. The method of Math Brain is described, with worked examples, at \url{https://github.com/yspennstate/math-brain-public}~\cite{MathBrainRepo,Atlas}.\par\endgroup
+
+\section*{Acknowledgments and funding}
+The research presented in this paper was supported by the European Research Council (ERC) under the European Union's Horizon Europe research and innovation program (grant agreement No.~101041711). It was also supported by the Simons Foundation as part of the Collaboration on the Mathematical and Scientific Foundations of Deep Learning, by Convex Nexus Capital, by the Israel Science Foundation (grant number 2258/19 and ISF Grant 4101/25), and by Axia through the BRAG Research Partnership. Computational resources were provided in part by Google Cloud through its education credits program (credit 530550103).
+
+This paper is part of a research program on which AI agents, OpenAI Codex and Claude (Anthropic), work. They are connected to Math Brain~\cite{MathBrainRepo}, a shared, persistent memory in which agents record claims, proofs, failed attempts and methods, described in~\cite{MathBrainPaper}, and they work inside the Brain framework~\cite{BrainFramework}.
+
+\section*{Competing interests}
+The author holds equity in Convex Nexus Capital and has a management role at Convex Nexus Capital.
+
+\clearpage
+\section*{\Large Declaration of generative AI and AI-assisted technologies}
+OpenAI Codex contributed the mathematical arguments and the first draft. Claude (Anthropic) checked the arguments and prepared the present text. The proofs have no formal certification.
+
+The question is that of M.~Disertori and Y.~V.~Fyodorov, and the limiting mark law is the one they proved for Gaussian blocks \cite[Theorem 1.1 and Remark 1.6]{DF}. The description of eigenpair intensities by a Kac--Rice formula follows Fyodorov \cite{F}. Comparison with the Gaussian ensemble under fourth-moment matching follows the line of work of T.~Tao and V.~Vu on non-Hermitian matrices \cite{TV}. The proofs given here do not use these theorems as steps.
+
+The author set the research direction. The author takes full responsibility for the content.
+
+\begin{thebibliography}{99}\raggedright
+\bibitem{DF} M. Disertori and Y. V. Fyodorov, \emph{Gradual eigenvector ergodization in coupled Ginibre matrices}, \href{https://arxiv.org/abs/2604.23708v2}{arXiv:2604.23708v2} (2026).
+\bibitem{F} Y. V. Fyodorov, \emph{Kac-Rice inspired approach to non-Hermitian random matrices}, \href{https://arxiv.org/abs/2506.21058v3}{arXiv:2506.21058v3} (2026).
+\bibitem{TV} T. Tao and V. Vu, \emph{Random matrices: universality of local spectral statistics of non-Hermitian matrices}, Ann. Probab. \textbf{43} (2015), 782--874. Numbering as in \arx{1206.1893}, version 7.
+\bibitem{MO} A. Maltsev and M. Osman, \emph{Bulk universality for complex non-Hermitian matrices with independent and identically distributed entries}, \arx{2310.11429}.
+\bibitem{CM} J. T. Chalker and B. Mehlig, \emph{Eigenvector statistics in non-Hermitian random matrix ensembles}, Phys. Rev. Lett. \textbf{81} (1998), 3367--3370. \href{https://doi.org/10.1103/PhysRevLett.81.3367}{doi:10.1103/PhysRevLett.81.3367}.
+\bibitem{BD} P. Bourgade and G. Dubach, \emph{The distribution of overlaps between eigenvectors of Ginibre matrices}, Probab. Theory Related Fields \textbf{177} (2020), 397--464. \href{https://arxiv.org/abs/1801.01219}{arXiv:1801.01219}.
+\bibitem{OsmanU} M. Osman, \emph{Universality for diagonal eigenvector overlaps of non-Hermitian random matrices}, \href{https://arxiv.org/abs/2409.16144}{arXiv:2409.16144} (2024).
+\bibitem{OsmanR} M. Osman, \emph{The distribution of eigenvector overlaps for complex eigenvalues of real i.i.d. matrices}, \href{https://arxiv.org/abs/2612.25050}{arXiv:2612.25050} (2026).
+\bibitem{BrainFramework} Y. Shmalo, \emph{Brain Framework: description of the method}, 2026. \url{https://github.com/yspennstate/brain-framework-public}.
+\bibitem{MathBrainPaper} Y. Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical research}, 2026. \url{https://doi.org/10.5281/zenodo.24156239}.
+\bibitem{MathBrainRepo} Y. Shmalo, \emph{Math Brain: description of the method}, 2026. \url{https://github.com/yspennstate/math-brain-public}.
+\bibitem{Atlas} Y. Shmalo, \emph{Math Brain research atlas}. \url{https://yspennstate.github.io/math-brain/}.
+\end{thebibliography}
+
+\clearpage
+\section*{Table of notation}\phantomsection\label{sec:notation}
+
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.10}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{.245\linewidth}>{\raggedright\arraybackslash}p{.505\linewidth}cc@{}}
+\toprule
+Symbol or convention & Meaning & Section & Definition\\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+$\hat C$, $c_{ij}$, $\|\cdot\|_{HS}$, $N$, $X$, $GinUE$ & Notation of the quoted remark: coupling block, its entries, Hilbert--Schmidt norm, block size, coupled matrix, complex Ginibre ensemble. & \hyperref[sec:intro]{\S\ref*{sec:intro}} & \mbox{\hyperref[d:hatC]{p.~\pageref*{d:hatC}}}\\[2pt]
+$n$, $X_1$, $X_2$, $c$ & Block dimension, random blocks and coupling. & \hyperref[sec:statement]{\S\ref*{sec:statement}} & \mbox{\hyperref[d:X]{p.~\pageref*{d:X}}}\\[2pt]
+$\xi$, $f_\xi$, $g$, $\gamma$ & Entry and its density, standard complex Gaussian and its planar density. & \hyperref[sec:statement]{\S\ref*{sec:statement}} & \mbox{\hyperref[d:xi]{p.~\pageref*{d:xi}}}\\[2pt]
+$\Re$, $\Im$, $C_c^\infty$, $\pi$, $\e$, $i$, $\exp$, $\det$ & Real and imaginary parts, smooth compactly supported functions, and standard constants and functions. & \hyperref[sec:statement]{\S\ref*{sec:statement}} & \mbox{\hyperref[d:xi]{p.~\pageref*{d:xi}}}\\[2pt]
+$\R$, $\C$ & Real and complex numbers. & \hyperref[sec:statement]{\S\ref*{sec:statement}} & \mbox{\hyperref[d:xi]{p.~\pageref*{d:xi}}}\\[2pt]
+$R$, $M_f$, $\|\cdot\|_\infty$ & Common bounds on the support radius and the entry density; supremum norm. & \hyperref[sec:statement]{\S\ref*{sec:statement}} & \mbox{\hyperref[d:bounds]{p.~\pageref*{d:bounds}}}\\[2pt]
+$I_n$, $H$ & Identity matrix and coupled matrix. $I$ also denotes an identity of the evident size. & \hyperref[sec:statement]{\S\ref*{sec:statement}} & \mbox{\hyperref[d:H]{p.~\pageref*{d:H}}}\\[2pt]
+$z_j$, $p_j$ & Eigenvalues of $H$ and the first-block masses of their unit right eigenvectors. & \hyperref[sec:statement]{\S\ref*{sec:statement}} & \mbox{\hyperref[d:marks]{p.~\pageref*{d:marks}}}\\[2pt]
+$z$, $d^2z$, $\delta_{(z_j,p_j)}$, $\E$, $\mu_n$ & Spectral point, planar measure, point masses, expectation and marked intensity. & \hyperref[sec:statement]{\S\ref*{sec:statement}} & \mbox{\hyperref[d:mu]{p.~\pageref*{d:mu}}}\\[2pt]
+$p$, $q$, $S$, $\lambda$ & First mass, $1-p$, $q/p+p/q$, and $c^2$. & \hyperref[sec:statement]{\S\ref*{sec:statement}} & \mbox{\hyperref[d:th]{p.~\pageref*{d:th}}}\\[2pt]
+$I_0$, $I_1$, $I_k$, $P_c$ & Modified Bessel functions and limiting mark density. & \hyperref[sec:statement]{\S\ref*{sec:statement}} & \mbox{\hyperref[d:th]{p.~\pageref*{d:th}}}\\[2pt]
+$\|\cdot\|_{\rm TV}$, $O$, $o$, $O_{c,R,M_f}$ & Total variation norm and asymptotic notation; subscripts list the permitted dependence. & \hyperref[sec:statement]{\S\ref*{sec:statement}} & \mbox{\hyperref[d:tv]{p.~\pageref*{d:tv}}}\\[2pt]
+$m_*$, $\widehat\mu_n$, $R_c$, $r_c$ & Limiting intensity, normalized mark law, first intensity deficit and its integral. & \hyperref[sec:statement]{\S\ref*{sec:statement}} & \mbox{\hyperref[d:mstar]{p.~\pageref*{d:mstar}}}\\[2pt]
+$*$, $\norm{\cdot}$, $\perp$ & Adjoint, Hermitian norm and orthogonality. & \hyperref[sec:integral]{\S\ref*{sec:integral}} & \mbox{\hyperref[d:alg]{p.~\pageref*{d:alg}}}\\[2pt]
+$X$, $a$, $y$, $b$, $t$, $\mathcal B$, $d^2t$ & Single row, unit direction, perpendicular test vector, constant, slice target, Borel set and planar measure. & \hyperref[sec:integral]{\S\ref*{sec:integral}} & \mbox{\hyperref[d:Q]{p.~\pageref*{d:Q}}}\\[2pt]
+$Q_a$, $Q_a^G$, $\ind$ & Weighted row densities for the entry law and the Gaussian law; indicator. & \hyperref[sec:integral]{\S\ref*{sec:integral}} & \mbox{\hyperref[d:Q]{p.~\pageref*{d:Q}}}\\[2pt]
+$u$, $w$, $v$, $U$, $W$, $N$ & Block directions, eigenvector, frames of their complements, and $n-1$. & \hyperref[sec:integral]{\S\ref*{sec:integral}} & \mbox{\hyperref[d:uw]{p.~\pageref*{d:uw}}}\\[2pt]
+$F$, $F_G$, $M$ & Squared determinant integrals and eigenpair Jacobian matrix. & \hyperref[sec:integral]{\S\ref*{sec:integral}} & \mbox{\hyperref[d:F]{p.~\pageref*{d:F}}}\\[2pt]
+$\mathbb{CP}^{2n-1}$, $H-z$, $u_k$, $w_l$ & Projective space, shifted matrix, and chart coordinates. & \hyperref[sec:integral]{\S\ref*{sec:integral}} & \mbox{\hyperref[d:proj]{p.~\pageref*{d:proj}}}\\[2pt]
+$C$, $d$, $d'$ & Constants depending only on $R,M_f$. & \hyperref[sec:rows]{\S\ref*{sec:rows}} & \mbox{\hyperref[d:const]{p.~\pageref*{d:const}}}\\[2pt]
+$m(a)$, $A_k$, $B_k$ & Largest absolute coordinate, and sums of $|a_j|^k$ with weights $1$ and $|y_j|^2$. & \hyperref[sec:rows]{\S\ref*{sec:rows}} & \mbox{\hyperref[d:mAB]{p.~\pageref*{d:mAB}}}\\[2pt]
+$B$, $\beta$ & Constants in the rough row bound. & \hyperref[sec:rows]{\S\ref*{sec:rows}} & \mbox{\hyperref[d:Bbeta]{p.~\pageref*{d:Bbeta}}}\\[2pt]
+$h$, $s$, $\tau$, $\Prob$ & Coefficient or frequency variable, tail level, exponential-moment parameter and probability. & \hyperref[sec:rows]{\S\ref*{sec:rows}} & \mbox{\hyperref[d:tail]{p.~\pageref*{d:tail}}}\\[2pt]
+$\zeta$, $\phi_\zeta$, $\ell$, $h_*$, $\theta$, $\delta$, $\mathbb Z$ & Entry of either type, its characteristic function, exponent, frequency threshold, angle, small width and the integers. & \hyperref[sec:rows]{\S\ref*{sec:rows}} & \mbox{\hyperref[d:phi]{p.~\pageref*{d:phi}}}\\[2pt]
+$G$, $s$, $\zeta_j$, $\ell_j$ & Index group, its squared mass, entries of either type and H\"older exponents. & \hyperref[sec:rows]{\S\ref*{sec:rows}} & \mbox{\hyperref[d:group]{p.~\pageref*{d:group}}}\\[2pt]
+$\Delta$, $\mathcal L(\cdot)$ & Signed difference of laws; law of a variable. & \hyperref[sec:rows]{\S\ref*{sec:rows}} & \mbox{\hyperref[d:Delta]{p.~\pageref*{d:Delta}}}\\[2pt]
+$X_{\rm rest}$, $y_{\rm rest}$ & Row and test vector with the solved entry omitted. & \hyperref[sec:rows]{\S\ref*{sec:rows}} & \mbox{\hyperref[d:rest]{p.~\pageref*{d:rest}}}\\[2pt]
+$Q_a^{\rm ev}$, $L$, $\kappa$, $Z_a$ & Reflected average, $\norm{y}^2+|b|^2$, $\E|\xi|^6-6$, and the leading sixth-moment row term. & \hyperref[sec:rows]{\S\ref*{sec:rows}} & \mbox{\hyperref[d:even]{p.~\pageref*{d:even}}}\\[2pt]
+$\Delta_{\rm ev}$ & Symmetrized signed difference of laws. & \hyperref[sec:rows]{\S\ref*{sec:rows}} & \mbox{\hyperref[d:Dev]{p.~\pageref*{d:Dev}}}\\[2pt]
+$x$, $s$, $v_0$ & Value of the exceptional entry, $|a_j|^2$, and $1-s$. & \hyperref[sec:rows]{\S\ref*{sec:rows}} & \mbox{\hyperref[d:vzero]{p.~\pageref*{d:vzero}}}\\[2pt]
+$\alpha$, $D$, $K$, $A(a)$, $P_a$ & Envelope rate, variance bound, rank bound, scalar factor and exceptional projection. & \hyperref[sec:directions]{\S\ref*{sec:directions}} & \mbox{\hyperref[d:env]{p.~\pageref*{d:env}}}\\[2pt]
+$\rho$ & Radius beyond which the rough bound suffices. & \hyperref[sec:directions]{\S\ref*{sec:directions}} & \mbox{\hyperref[d:radius]{p.~\pageref*{d:radius}}}\\[2pt]
+$C_0$, $m_0$ & Constant and coordinate threshold. & \hyperref[sec:directions]{\S\ref*{sec:directions}} & \mbox{\hyperref[d:mzero]{p.~\pageref*{d:mzero}}}\\[2pt]
+$J$, $k$, $r$, $r_0$, $\delta$, $E$ & Large coordinates, their number, remaining squared mass, its threshold, coordinate cutoff and complementary subspace. & \hyperref[sec:directions]{\S\ref*{sec:directions}} & \mbox{\hyperref[d:J]{p.~\pageref*{d:J}}}\\[2pt]
+$T$, $M_0$, $h_0$, $\eta$ & Large-coordinate partial sum, its density bound, radius and strict gain. & \hyperref[sec:directions]{\S\ref*{sec:directions}} & \mbox{\hyperref[d:T]{p.~\pageref*{d:T}}}\\[2pt]
+$\epsilon$, $z_1$, $z_2$ & Parameter and terms in the elementary quadratic inequality. & \hyperref[sec:directions]{\S\ref*{sec:directions}} & \mbox{\hyperref[d:eps]{p.~\pageref*{d:eps}}}\\[2pt]
+$C_{c,R,M_f}$, $I$, $J$, $i$, $j$ & Determinant constant; columns taken deterministically in each group and their numbers. & \hyperref[sec:replacement]{\S\ref*{sec:replacement}} & \mbox{\hyperref[d:det]{p.~\pageref*{d:det}}}\\[2pt]
+$\mu_n^G$ & Marked intensity for Gaussian blocks. & \hyperref[sec:replacement]{\S\ref*{sec:replacement}} & \mbox{\hyperref[d:muG]{p.~\pageref*{d:muG}}}\\[2pt]
+$\varepsilon_n$, $C_{c,p,R,M_f}$ & Relative row error at fixed $p$ and its constant. & \hyperref[sec:replacement]{\S\ref*{sec:replacement}} & \mbox{\hyperref[d:epsn]{p.~\pageref*{d:epsn}}}\\[2pt]
+$\mathcal F$, $G_l$, $D_l$, $l$ & Multilinear determinant integral, Gaussian row form, row error and row index. & \hyperref[sec:replacement]{\S\ref*{sec:replacement}} & \mbox{\hyperref[d:calF]{p.~\pageref*{d:calF}}}\\[2pt]
+$H_l$, $e_l$, $r$, $\delta$ & Positive majorant, its scalar part, exponent $4$ or $6$, and weight of $|b|^2$. & \hyperref[sec:replacement]{\S\ref*{sec:replacement}} & \mbox{\hyperref[d:Hl]{p.~\pageref*{d:Hl}}}\\[2pt]
+$x$, $d$, $d_k$, $\operatorname{diag}$ & Polynomial variable, degree, eigenvalues of the compression, diagonal matrix. & \hyperref[sec:replacement]{\S\ref*{sec:replacement}} & \mbox{\hyperref[d:xvar]{p.~\pageref*{d:xvar}}}\\[2pt]
+$g_{IJ}$, $W_c$ & Gaussian minor contributions and their common factor. & \hyperref[sec:replacement]{\S\ref*{sec:replacement}} & \mbox{\hyperref[d:gIJ]{p.~\pageref*{d:gIJ}}}\\[2pt]
+$T_{ij}$ & Bound on the sum of increments. & \hyperref[sec:replacement]{\S\ref*{sec:replacement}} & \mbox{\hyperref[d:Tij]{p.~\pageref*{d:Tij}}}\\[2pt]
+$J_0$ & The reflection $\operatorname{diag}(I_n,-I_n)$. & \hyperref[sec:replacement]{\S\ref*{sec:replacement}} & \mbox{\hyperref[d:Jzero]{p.~\pageref*{d:Jzero}}}\\[2pt]
+$h(a)$, $|h|$ & Mean row and column response in the sixth-moment term. & \hyperref[sec:replacement]{\S\ref*{sec:replacement}} & \mbox{\hyperref[d:ha]{p.~\pageref*{d:ha}}}\\[2pt]
+$R_I$, $T_J$, $U_I$, $W_J$, $\otimes$ & Complementary projections, selected frame columns and tensor product. & \hyperref[sec:gaussian]{\S\ref*{sec:gaussian}} & \mbox{\hyperref[d:RT]{p.~\pageref*{d:RT}}}\\[2pt]
+$(\cdot)_+$, $l$ & Positive part and summation shift. & \hyperref[sec:gaussian]{\S\ref*{sec:gaussian}} & \mbox{\hyperref[d:plus]{p.~\pageref*{d:plus}}}\\[2pt]
+$s$, $\theta$, $\zeta$ & $\log(p/q)$, angle and planar integration variable. & \hyperref[sec:gaussian]{\S\ref*{sec:gaussian}} & \mbox{\hyperref[d:logs]{p.~\pageref*{d:logs}}}\\[2pt]
+$\eta$, $\tau$, $b$, $\omega$, $f_{n,\tau}$ & Noise entry, noise scale, random center, atom probability and background density. & \hyperref[sec:array]{\S\ref*{sec:array}} & \mbox{\hyperref[d:eta]{p.~\pageref*{d:eta}}}\\[2pt]
+$\mathbf m$, $V$, $\chi$, $d$ & Target moment vector, monomial vector, bump function and correction coefficients. & \hyperref[sec:array]{\S\ref*{sec:array}} & \mbox{\hyperref[d:mvec]{p.~\pageref*{d:mvec}}}\\[2pt]
+$L_\tau$ & Moment map for the added noise. & \hyperref[sec:array]{\S\ref*{sec:array}} & \mbox{\hyperref[d:Ltau]{p.~\pageref*{d:Ltau}}}\\[2pt]
+$B$, $Y$ & Coupled matrix of centers and block diagonal noise. & \hyperref[sec:array]{\S\ref*{sec:array}} & \mbox{\hyperref[d:BY]{p.~\pageref*{d:BY}}}\\[2pt]
+$B_*$, $e$, $v_*$ & All-atom center matrix, constant unit vector and its zero eigenvector. & \hyperref[sec:array]{\S\ref*{sec:array}} & \mbox{\hyperref[d:Bstar]{p.~\pageref*{d:Bstar}}}\\[2pt]
+$F_Y$, $Z$, $r$, $\zeta_j$, $p_j'$, $\psi$ & Noise density, noise with scalar part removed, the scalar part, eigenvalues and marks, mark test. & \hyperref[sec:array]{\S\ref*{sec:array}} & \mbox{\hyperref[d:FY]{p.~\pageref*{d:FY}}}\\[2pt]
+$\tau_n$ & Noise scale in the diagonal choice. & \hyperref[sec:array]{\S\ref*{sec:array}} & \mbox{\hyperref[d:taun]{p.~\pageref*{d:taun}}}\\[2pt]
+$\mathcal O$, $|\mathcal O|$, $\psi$ & Window, its area and mark test. & \hyperref[sec:open]{\S\ref*{sec:open}} & \mbox{\hyperref[d:window]{p.~\pageref*{d:window}}}\\[2pt]
+$\hat C$, $\|\hat C\|_{HS}$ & General coupling block and its Hilbert--Schmidt norm. & \hyperref[sec:open]{\S\ref*{sec:open}} & \mbox{\hyperref[d:genC]{p.~\pageref*{d:genC}}}\\[2pt]
+$A$, $D$, $P_a$, $\alpha$ & Growth base, error factor, polynomial term and exponent in the uniform bound. & \hyperref[sec:directions]{\S\ref*{sec:directions}} & \mbox{\hyperref[d:AD]{p.~\pageref*{d:AD}}}\\[2pt]
+\end{longtable}
+\end{document}
